@@ -21,7 +21,9 @@ Output landet in `dist/`.
 
 ## Design
 
-Papier und Tinte: helles Papier (#f3efe7), dunkle Schrift, ein einziger Akzent (Ziegelrot #a63a22).
-Schrift: Newsreader (Serif) für Text und Überschriften, Instrument Sans für Navigation, Buttons und Metadaten.
-Bewusst weggelassen: Verläufe, Glow, Film-Grain, Einblend-Animationen, Hover-Effekte auf Karten.
-Der Hörbereich ist der einzige dunkle Block. Homepage-Styles liegen in `src/styles/home.css` (DE und EN teilen sie).
+Konzept: **Erst Signal. Dann Stille.** Ein Sachbuch über KI, ein Memoir über den Stillstand.
+
+- Erkennungszeichen ist die Signal-Linie (`src/components/SignalLine.astro`): erst ein unruhiges Signal, dann ein Pause-Zeichen, dann eine ruhige, langsame Welle (bewusst keine flache Linie, die würde wie ein EKG-Stillstand wirken). Am Ende der Seite geht über der ruhigen Linie eine Sonne auf (`Horizon.astro`). „Über mich“ ist ein Weg mit Stationen, darunter Pause und Semikolon. Die Motive stammen aus Florians Tattoo, das Tattoo selbst ist nicht auf der Seite.
+- Farben „Waldnacht“: Tannengrün (#10201a), helles Papier (#eeede4) und ein lautes Sonnengelb (#ffc23d, `--mark`), das nur für die Erkennungszeichen benutzt wird. Alles andere bleibt ruhig.
+- Schriften: Bricolage Grotesque für Überschriften und Zahlen, Newsreader für Fließtext, Instrument Sans für Bedienelemente.
+- Die Startseite liegt in `src/components/HomeContent.astro`, mit deutschem und englischem Text nebeneinander. `/` und `/en/` binden nur diese Komponente ein.

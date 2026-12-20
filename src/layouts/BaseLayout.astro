@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource/instrument-sans/400.css';
 import '@fontsource/instrument-sans/500.css';
+import '@fontsource-variable/bricolage-grotesque/index.css';
 
 interface Props {
   title: string;
@@ -100,24 +101,37 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
     :root {
       /* Paper and ink. One accent, used sparingly: links on hover,
          the "neu" note, the play button. Nothing glows. */
-      --paper: #f3efe7;
-      --paper-deep: #e9e3d7;
-      --ink: #1d1b18;
-      --ink-soft: #34312b;
-      --muted: #736c60;
-      --rule: #d8d0c1;
-      --rule-strong: #b9af9c;
-      --accent: #a63a22;
+      --paper: #eeede4;
+      --paper-deep: #e3e3d6;
+      --ink: #13201a;
+      --ink-soft: #2c3630;
+      --muted: #6a7268;
+      --rule: #d3d3c4;
+      --rule-strong: #b3b5a2;
+      --accent: #9a6a12;
+      --signal: #e0a93f;
+      /* Loud on purpose, and only for the signature marks: signal line,
+         pause sign, sun. Everything else stays calm. */
+      --mark: #ffc23d;
+      --night: #10201a;
+      --night-2: #172a22;
+      --on-night: #e9ecdf;
+      --on-night-muted: #9fab9f;
+      --on-night-strong: #ffffff;
+      --night-line: #22362d;
+      --night-dim: #4f6358;
+      --on-signal: var(--night);
 
       --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
       --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      --display: 'Bricolage Grotesque Variable', 'Instrument Sans', system-ui, sans-serif;
       --mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
       /* Older names, still used by the offer and legal pages. */
       --teal: var(--accent);
       --gold: var(--accent);
-      --teal-soft: rgba(166, 58, 34, 0.1);
-      --gold-soft: rgba(166, 58, 34, 0.1);
+      --teal-soft: rgba(154, 106, 18, 0.12);
+      --gold-soft: rgba(154, 106, 18, 0.12);
       --teal-glow: transparent;
       --gold-glow: transparent;
       --bg: var(--paper);
@@ -127,7 +141,7 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
       --line-strong: var(--rule-strong);
       --text: var(--ink-soft);
       --text-muted: var(--muted);
-      --text-dim: #8f8778;
+      --text-dim: #868c80;
       --text-heading: var(--ink);
     }
 
@@ -168,7 +182,9 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
 
     /* Header */
     .site-head {
-      border-bottom: 1px solid var(--ink);
+      background: var(--night);
+      color: var(--on-night);
+      border-bottom: 1px solid var(--night-line);
     }
     .site-head .wrap {
       display: flex;
@@ -180,11 +196,12 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
       padding-bottom: 0.9rem;
     }
     .site-name {
-      font-size: 1.3rem;
-      font-weight: 500;
-      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--on-night);
       text-decoration: none;
-      letter-spacing: -0.005em;
+      letter-spacing: -0.01em;
     }
     .site-nav {
       display: flex;
@@ -194,21 +211,21 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
       font-size: 0.9rem;
     }
     .site-nav a {
-      color: var(--ink-soft);
+      color: var(--on-night);
       text-decoration: none;
     }
     .site-nav a:hover {
-      color: var(--accent);
+      color: var(--signal);
       text-decoration: underline;
       text-underline-offset: 0.25em;
       text-decoration-thickness: 1px;
     }
     .lang {
-      color: var(--muted);
+      color: var(--on-night-muted);
     }
-    .lang a { color: var(--muted); }
+    .lang a { color: var(--on-night-muted); }
     .lang [aria-current] {
-      color: var(--ink);
+      color: var(--on-night);
       text-decoration: none;
       pointer-events: none;
     }
@@ -223,11 +240,13 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
     /* Footer */
     .site-foot {
       margin-top: 6rem;
-      border-top: 1px solid var(--ink);
+      background: var(--night);
+      border-top: 1px solid var(--night-line);
       font-family: var(--sans);
       font-size: 0.85rem;
-      color: var(--muted);
+      color: var(--on-night-muted);
     }
+    .site-foot--flush { margin-top: 0; }
     .site-foot .wrap {
       display: flex;
       flex-wrap: wrap;
@@ -243,10 +262,10 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
       gap: 0.4rem 1.4rem;
     }
     .site-foot a {
-      color: var(--muted);
+      color: var(--on-night-muted);
       text-decoration: none;
     }
-    .site-foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+    .site-foot a:hover { color: var(--on-night); text-decoration: underline; text-underline-offset: 0.25em; }
   </style>
 </head>
 <body>
@@ -271,7 +290,7 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
   <slot />
 </main>
 
-<footer class="site-foot">
+<footer class:list={['site-foot', { 'site-foot--flush': pageType === 'home' }]}>
   <div class="wrap">
     <p>© {year} Florian Obermeier, Bayerischer Wald</p>
     <ul>

@@ -3,7 +3,7 @@
 // about software: every feature is described by the everyday problem it
 // solves, not by its technical name. Structure: hero with an example screen,
 // everyday questions paired with how it works afterwards, the kit (base
-// package plus add-ons on request), two real bands as examples, steps, cost,
+// package plus add-ons, fixed price after a free first look), two real bands as examples, steps, cost,
 // FAQ. Copy lives here keyed by language so /angebot and /offer can never
 // drift apart structurally. German and English always ship together.
 import SignalLine from './SignalLine.astro';
@@ -54,8 +54,8 @@ const de = {
     base: {
       label: 'Grundpaket',
       name: 'Euer Bandbereich',
-      price: '500 €',
-      priceNote: 'Festpreis',
+      price: 'ab 790 €',
+      priceNote: 'Festpreis nach dem ersten Blick',
       rows: [
         ['Kalender aufs Handy', 'Auftritte, Proben, Termine. Erscheinen automatisch im Kalender von jedem Mitglied.'],
         ['Wer kann wann?', 'Ja, vielleicht, nein pro Termin. Dazu Umfragen für einen neuen Termin, wie bei Doodle.'],
@@ -68,7 +68,7 @@ const de = {
       ],
     },
     addLabel: 'Dazu, wenn ihr wollt',
-    onRequest: 'Preis auf Anfrage',
+    onRequest: 'Festpreis nach dem ersten Blick',
     groups: [
       {
         name: 'Nach außen',
@@ -107,7 +107,7 @@ const de = {
         name: 'Wolfgang „GANG“ Pfeuffer & The Lonely Wolves',
         href: 'https://www.gangmusic.de',
         link: 'gangmusic.de',
-        text: 'Website, Shop, Newsletter und Pressemappe in einem, dazu der Bandbereich für alle fünf. Vorher lief die Seite bei Jimdo. Heute pflegt GANG Termine, Musik und Fotos selbst, und der Betrieb läuft im kostenlosen Kontingent des Anbieters.',
+        text: 'Website, Shop, Newsletter und Pressemappe in einem, dazu der Bandbereich für alle fünf. Vorher lief die Seite bei Jimdo. Heute pflegt GANG Termine, Musik und Fotos selbst.',
         uses: ['Bandbereich', 'Website', 'Shop', 'Newsletter', 'Pressemappe', 'Rechnungen', 'Booking-Anfragen', 'Tourplaner'],
       },
       {
@@ -123,30 +123,34 @@ const de = {
   steps: {
     h2: 'So kommt ihr dazu',
     items: [
-      ['Ihr schreibt mir', 'Zwei, drei Sätze reichen: wer ihr seid und was am meisten nervt. Ich sage euch ehrlich, ob ich helfen kann.'],
-      ['Ich richte alles ein', 'Eure Termine und Kontakte trage ich gleich mit ein. Ihr fangt nicht bei null an.'],
-      ['Ihr probiert es aus', 'Eine Woche im echten Bandalltag. Was hakt, sagt ihr mir, ich passe es an.'],
-      ['Es gehört euch', 'Kurze Einweisung für alle, dann läuft es in eurem eigenen Konto.'],
+      ['Ihr schreibt mir', 'Zwei, drei Sätze reichen: wer ihr seid, was nervt und was es schon gibt. Ein Link zur alten Seite hilft.'],
+      ['Ich schaue mir alles an', 'Alte Website, Tabellen, Fotos in irgendeiner Cloud, die Domain bei irgendeinem Anbieter. Danach bekommt ihr einen Festpreis. Der erste Blick kostet nichts.'],
+      ['Ich räume auf und richte ein', 'Was umziehen muss, ziehe ich um. Eure Termine und Kontakte trage ich gleich mit ein, damit ihr nicht bei null anfangt.'],
+      ['Ihr probiert es aus', 'Eine Woche im echten Bandalltag, bis zu drei Stunden Anpassungen sind drin. Dann Einweisung, und es gehört euch.'],
     ],
   },
   price: {
     h2: 'Was es kostet',
+    intro: 'Bei keiner Band fange ich bei null an. Meistens gibt es schon eine alte Seite, ein paar Tabellen und Fotos in irgendeiner Cloud. Deshalb schaue ich mir erst an, was da ist, und nenne euch dann einen festen Preis.',
     rows: [
-      ['Grundpaket', '500 €', 'Einmal, zum Festpreis. Einrichtung, Testwoche und Einweisung sind drin.'],
-      ['Dazu', 'auf Anfrage', 'Ihr sagt mir, was ihr braucht, und bekommt ein Angebot, bevor ich anfange.'],
-      ['Jeden Monat', '0 € an mich', 'Kein Abo. Es läuft in eurem eigenen Konto, bei GANG komplett kostenlos. Bei mehr Umfang können ein paar Euro beim Anbieter dazukommen.'],
+      ['Der erste Blick', 'kostenlos', 'Ihr zeigt mir, was es schon gibt. Ich sage euch, was ich machen würde und was es kostet.'],
+      ['Bandbereich', 'ab 790 €', 'Festpreis. Einrichtung, Umzug eurer Termine und Kontakte, eine Testwoche mit bis zu drei Stunden Anpassungen und die Einweisung sind drin.'],
+      ['Dazu', 'Festpreis', 'Website, Shop oder Buchhaltung, alte Seite umziehen, Domain übernehmen: Ihr bekommt einen Preis, bevor ich anfange. Taucht unterwegs etwas auf, das keiner wusste, sage ich es euch, bevor ich weitermache.'],
+      ['Später', '85 € pro Stunde', 'Für Änderungen, wann immer ihr sie braucht. Abgerechnet wird in Viertelstunden, vorher bekommt ihr eine Schätzung. Größere Erweiterungen gibt es wieder als Festpreis.'],
+      ['Laufend', 'kein Abo', 'Ihr zahlt mir keine feste Monatsgebühr, sondern nur, wenn ihr etwas von mir braucht. Der Betrieb läuft in euren eigenen Konten bei den Anbietern: je nach Umfang kostenlos oder ein paar Euro im Monat, die ihr direkt dort zahlt.'],
     ],
   },
   faq: {
     h2: 'Fragen, die oft kommen',
     items: [
+      ['Bei uns ist alles durcheinander. Geht das trotzdem?', 'Genau dafür bin ich da. Eine alte Wix- oder Jimdo-Seite, Termine in drei Tabellen, Passwörter, die keiner mehr weiß: Das ist eher die Regel als die Ausnahme. Ich sortiere das, und ihr wisst vorher, was es kostet.'],
       ['Müssen wir uns mit Technik auskennen?', 'Nein. Ihr bekommt eine Einladung per Mail und meldet euch an. Den Rest richte ich ein, und ich erkläre es euch einmal in Ruhe.'],
       ['Brauchen wir dafür eine App?', 'Nein. Es läuft im Browser, am Handy genauso wie am Laptop.'],
-      ['Wem gehören unsere Daten?', 'Euch. Alles liegt in eurem eigenen Konto. Wenn ihr irgendwann aufhört, nehmt ihr alles mit.'],
+      ['Wem gehören unsere Daten?', 'Euch. Alles liegt in euren eigenen Konten. Wenn ihr irgendwann aufhört, nehmt ihr alles mit.'],
       ['Wer sieht was?', 'Den Bandbereich sehen nur die Leute, die ihr einladet. Auf die Website kommt nur, was ihr dafür freigebt.'],
       ['Geht das auch für Vereine oder Solo-Musiker?', 'Ja. Für einen Kulturverein läuft schon eine Vereinsverwaltung, und bei GANG gibt es die Pressemappe getrennt für Band und Solo.'],
       ['Einer von uns hat schon was mit KI gebaut.', 'Schickt mir den Link. Ich schaue rein und sage euch, ob man darauf aufbauen kann oder ob neu schneller geht. Kostet nichts.'],
-      ['Was, wenn später noch was dazukommen soll?', 'Dann schreibt ihr mir, und ihr bekommt dafür ein eigenes Angebot. Ein Wartungsvertrag ist nicht nötig.'],
+      ['Was, wenn später noch was dazukommen soll?', 'Dann schreibt ihr mir, jederzeit. Kleine Änderungen rechne ich mit 85 € pro Stunde ab, in Viertelstunden und mit einer Schätzung vorher. Größere Sachen bekommt ihr als Festpreis. Einen Wartungsvertrag braucht ihr nicht.'],
     ],
   },
   contact: {
@@ -196,8 +200,8 @@ const en: typeof de = {
     base: {
       label: 'Base package',
       name: 'Your band area',
-      price: '€500',
-      priceNote: 'fixed price',
+      price: 'from €790',
+      priceNote: 'fixed price after a first look',
       rows: [
         ['Calendar on your phone', 'Gigs, rehearsals, dates. They show up in every member’s calendar automatically.'],
         ['Who can make it?', 'Yes, maybe, no per date. Plus polls for finding a new date, like Doodle.'],
@@ -210,7 +214,7 @@ const en: typeof de = {
       ],
     },
     addLabel: 'Add if you like',
-    onRequest: 'Price on request',
+    onRequest: 'Fixed price after a first look',
     groups: [
       {
         name: 'Facing out',
@@ -249,7 +253,7 @@ const en: typeof de = {
         name: 'Wolfgang “GANG” Pfeuffer & The Lonely Wolves',
         href: 'https://www.gangmusic.de',
         link: 'gangmusic.de',
-        text: 'Website, shop, newsletter and press kit in one, plus the band area for all five. The site used to run on Jimdo. Today GANG maintains dates, music and photos himself, and hosting runs within the provider’s free tier.',
+        text: 'Website, shop, newsletter and press kit in one, plus the band area for all five. The site used to run on Jimdo. Today GANG maintains dates, music and photos himself.',
         uses: ['Band area', 'Website', 'Shop', 'Newsletter', 'Press kit', 'Invoices', 'Booking enquiries', 'Tour planner'],
       },
       {
@@ -265,30 +269,34 @@ const en: typeof de = {
   steps: {
     h2: 'How you get there',
     items: [
-      ['You write to me', 'Two or three sentences are enough: who you are and what annoys you most. I tell you honestly whether I can help.'],
-      ['I set everything up', 'I enter your dates and contacts right away. You don’t start from zero.'],
-      ['You try it out', 'One week of real band life. Whatever grates, you tell me and I adjust it.'],
-      ['It’s yours', 'A short walkthrough for everyone, then it runs in your own account.'],
+      ['You write to me', 'Two or three sentences are enough: who you are, what annoys you and what already exists. A link to the old site helps.'],
+      ['I look at everything', 'Old website, spreadsheets, photos in some cloud, the domain with some provider. Then you get a fixed price. The first look costs nothing.'],
+      ['I tidy up and set up', 'Whatever needs moving, I move. I enter your dates and contacts right away, so you don’t start from zero.'],
+      ['You try it out', 'One week of real band life, with up to three hours of adjustments included. Then a walkthrough, and it’s yours.'],
     ],
   },
   price: {
     h2: 'What it costs',
+    intro: 'No band starts from zero. There is usually an old site, a few spreadsheets and photos in some cloud. So I first look at what is there, then give you a fixed price.',
     rows: [
-      ['Base package', '€500', 'Once, at a fixed price. Setup, test week and walkthrough included.'],
-      ['Add-ons', 'on request', 'Tell me what you need and you get a quote before I start.'],
-      ['Every month', '€0 to me', 'No subscription. It runs in your own account, for GANG entirely free. With more scope a few euros may go to the provider.'],
+      ['The first look', 'free', 'You show me what already exists. I tell you what I would do and what it costs.'],
+      ['Band area', 'from €790', 'Fixed price. Setup, moving your dates and contacts, a test week with up to three hours of adjustments and the walkthrough are included.'],
+      ['Add-ons', 'fixed price', 'Website, shop or bookkeeping, moving an old site, taking over the domain: you get a price before I start. If something turns up along the way that nobody knew about, I tell you before I carry on.'],
+      ['Later', '€85 per hour', 'For changes, whenever you need them. Billed in quarter hours, with an estimate up front. Larger extensions are a fixed price again.'],
+      ['Ongoing', 'no subscription', 'You pay me no monthly fee, only when you need something from me. Hosting runs in your own accounts with the providers: depending on scope free or a few euros a month, paid directly to them.'],
     ],
   },
   faq: {
     h2: 'Questions that come up a lot',
     items: [
+      ['Everything is a mess with us. Does it still work?', 'That is exactly what I am here for. An old Wix or Jimdo site, dates in three spreadsheets, passwords nobody remembers: that is the rule rather than the exception. I sort it out, and you know the cost up front.'],
       ['Do we need to know about tech?', 'No. You get an invitation by mail and sign in. I set up the rest and walk you through it once, calmly.'],
       ['Do we need an app?', 'No. It runs in the browser, on a phone just as on a laptop.'],
-      ['Who owns our data?', 'You do. Everything sits in your own account. If you ever stop, you take it all with you.'],
+      ['Who owns our data?', 'You do. Everything sits in your own accounts. If you ever stop, you take it all with you.'],
       ['Who sees what?', 'Only the people you invite see the band area. Only what you release goes on the website.'],
       ['Does it work for associations or solo musicians?', 'Yes. A cultural association already runs on a membership tool, and GANG has separate press kits for band and solo.'],
       ['One of us already built something with AI.', 'Send me the link. I’ll look at it and tell you whether it can be built on or whether starting over is faster. Costs nothing.'],
-      ['What if we want more later?', 'Then you write to me and get a separate quote for it. No maintenance contract needed.'],
+      ['What if we want more later?', 'Then you write to me, any time. Small changes I bill at €85 per hour, in quarter hours and with an estimate up front. Larger things you get as a fixed price. You don’t need a maintenance contract.'],
     ],
   },
   contact: {
@@ -439,7 +447,10 @@ const who = [['A', 'y'], ['B', 'y'], ['C', 'y'], ['D', 'm']];
 
 <section class="o-section o-price">
   <div class="wrap o-split">
-    <h2 class="display o-h2 o-h2--small">{c.price.h2}</h2>
+    <div>
+      <h2 class="display o-h2 o-h2--small">{c.price.h2}</h2>
+      <p class="price-intro">{c.price.intro}</p>
+    </div>
     <dl class="prices">
       {c.price.rows.map(([name, amount, note]) => (
         <div>
@@ -770,6 +781,7 @@ const who = [['A', 'y'], ['B', 'y'], ['C', 'y'], ['D', 'm']];
   .steps h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
   .steps p { font-size: 1rem; line-height: 1.5; }
 
+  .price-intro { margin-top: 1.2rem; max-width: 24em; }
   .prices div {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

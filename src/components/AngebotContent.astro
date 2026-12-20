@@ -1,9 +1,11 @@
 ---
-// Offer page for bands and musicians, as a kit: one base package (the band
-// backend, fixed price) plus modules on request (website, shop, press kit,
-// invoices, newsletter, pitch mails). Copy lives here keyed by language, so
-// /angebot and /offer can never drift apart structurally. German and English
-// always ship together.
+// Offer page for bands and associations. Written for people who know nothing
+// about software: every feature is described by the everyday problem it
+// solves, not by its technical name. Structure: hero with an example screen,
+// everyday questions paired with how it works afterwards, the kit (base
+// package plus add-ons on request), two real bands as examples, steps, cost,
+// FAQ. Copy lives here keyed by language so /angebot and /offer can never
+// drift apart structurally. German and English always ship together.
 import SignalLine from './SignalLine.astro';
 import '../styles/home.css';
 
@@ -13,251 +15,352 @@ const { lang = 'de' } = Astro.props;
 const mail = 'kontakt@florian-obermeier.com';
 
 const de = {
-  kicker: 'Angebot für Bands und Musiker',
-  h1: 'Eure Band läuft über WhatsApp und eine Tabelle.',
-  deck: 'Ich baue euch ein eigenes Backend, in dem alle dasselbe sehen. Und wenn ihr wollt, die Website, den Shop und die Pressemappe gleich dazu. Alles an einem Ort, alles in eurem eigenen Konto.',
-  ctaMail: 'Mail schreiben',
-  ctaKit: 'Was drin ist',
-  stats: [
-    ['500 €', 'Grundpaket, Festpreis'],
-    ['2 Tage', 'bis das Backend läuft'],
-    ['0 €', 'Abo an mich'],
-  ],
-  problem: {
-    h2: 'Fragen, die jede Band einmal pro Woche stellt.',
-    asks: [
-      'Wer hat jetzt eigentlich die Zusage vom Veranstalter?',
-      'In welchem Chat stand nochmal die Gage?',
-      'Wer kann am 12. Oktober?',
-      'Was haben wir in Regensburg gespielt?',
-      'Wie viel ist in der Kasse, und was kriegt jeder?',
+  kicker: 'Für Bands und Vereine',
+  h1: 'Weniger Orga. Mehr Musik.',
+  deck: 'Ich baue eurer Band einen gemeinsamen Ort im Netz. Termine, Auftritte, Geld und Kontakte stehen an einer Stelle, und alle sehen dasselbe. Auf Wunsch kommt eure Website mit Shop dazu.',
+  deck2: 'Ihr müsst dafür nichts von Technik verstehen. Wer WhatsApp bedienen kann, kommt damit klar.',
+  ctaMail: 'Schreibt mir',
+  ctaExamples: 'Beispiele ansehen',
+  mock: {
+    caption: 'Beispiel: ein Auftritt im Bandbereich, auf dem Handy',
+    app: 'Bandbereich',
+    date: 'Sa, 12. Okt · 20:00',
+    title: 'Konzert, Kulturbühne Regensburg',
+    status: 'fest',
+    fee: 'Gage 600 €',
+    who: 'Wer kann?',
+    whoNote: '3 ja, 1 vielleicht',
+    cash: 'Bandkasse',
+    cashSum: '1.240 €',
+    cashSplit: '310 € pro Kopf',
+    synced: 'Steht in allen Handy-Kalendern und auf eurer Website',
+  },
+  pairs: {
+    h2: 'Kennt ihr das?',
+    intro: 'Bei den meisten Bands liegen die Antworten in fünf WhatsApp-Gruppen und einer Tabelle, die genau eine Person pflegt. Wenn die im Urlaub ist, steht die Band.',
+    then: 'So läuft es dann',
+    items: [
+      ['Wer kann am 12. Oktober?', 'Jeder tippt ja, vielleicht oder nein. Ihr seht auf einen Blick, ob alle können, ohne dass einer zehnmal nachfragt.'],
+      ['Ist der Auftritt jetzt fest oder nicht?', 'Jeder Auftritt hat einen klaren Stand: angefragt, angeboten, fest, gespielt. Mit Gage und Ansprechpartner, für alle sichtbar.'],
+      ['Steht der Termin schon auf der Website?', 'Ihr tragt ihn einmal ein. Er landet im Handy-Kalender von jedem und, wenn ihr wollt, auf eurer Website.'],
+      ['Wann ist Soundcheck, und wo parken wir?', 'Pro Auftritt gibt es ein Infoblatt mit Zeiten, Adresse, Anfahrt und Hotelsuche. Zum Ausdrucken oder am Handy.'],
+      ['Wie viel ist in der Kasse, und was kriegt jeder?', 'Ihr tragt Einnahmen und Ausgaben ein, den Rest rechnet die Kasse. Auch, was jedem Einzelnen zusteht.'],
+      ['Wer hat die Mail vom Veranstalter beantwortet?', 'Ein gemeinsames Band-Postfach. Jeder kann lesen und antworten, und ihr seht, wer sich kümmert.'],
     ],
-    note: 'Bei den meisten Bands liegen die Antworten in fünf WhatsApp-Gruppen und einer Tabelle, die genau eine Person pflegt. Wenn die im Urlaub ist, steht die Band.',
   },
   kit: {
-    h2: 'Ein Grundpaket. Dazu, was ihr braucht.',
-    intro: 'Das Backend ist die Basis für alle. Alles andere steckt ihr dazu, wenn ihr es braucht. Nichts davon ist ein Wunschzettel: Jedes Modul läuft schon im echten Betrieb.',
+    h2: 'Was ihr bekommt',
+    intro: 'Ein Grundpaket, das jede Band braucht. Alles andere nehmt ihr dazu, wenn es bei euch passt. Nichts davon ist Zukunftsmusik: Jeder Baustein läuft schon bei einer echten Band.',
     base: {
       label: 'Grundpaket',
-      name: 'Band-Backend',
+      name: 'Euer Bandbereich',
       price: '500 €',
       priceNote: 'Festpreis',
       rows: [
-        ['Kalender und iCal', 'Gigs, Proben, Termine. Jedes Mitglied abonniert den Bandkalender im eigenen Handy.'],
-        ['Terminfindung', '„Wann können alle?“ für die nächsten Wochen, Zu- und Absagen pro Termin, Umfragen wie bei Doodle.'],
-        ['Gig-Pipeline', 'Anfrage, Angebot, bestätigt, gespielt. Mit Gage, Veranstalter und Absagegrund.'],
-        ['Gig-Sheets', 'Das Blatt für den Showtag: Get-in, Stagetime, Adresse, Backline, mit Route und Hotelsuche.'],
-        ['Setlists', 'Songbibliothek, Setlists per Drag-and-drop, Gesamtlänge, Druckansicht.'],
-        ['Kontakte', 'Veranstalter, Venues, Festivals, Agenturen. Durchsuchbar, mit Import aus Excel oder Sheets.'],
-        ['Kasse', 'Einnahmen, Ausgaben, Gagen-Split pro Kopf, Import zum Beispiel aus SumUp.'],
-        ['Tourplaner', 'Karte mit Gigs und Kontakten, Vorschläge für eine Tour nach Umkreis und Zeitraum.'],
-        ['Login', 'Nur auf Einladung, mit eigenen Zugängen für jedes Bandmitglied.'],
+        ['Kalender aufs Handy', 'Auftritte, Proben, Termine. Erscheinen automatisch im Kalender von jedem Mitglied.'],
+        ['Wer kann wann?', 'Ja, vielleicht, nein pro Termin. Dazu Umfragen für einen neuen Termin, wie bei Doodle.'],
+        ['Auftritte', 'Von der ersten Anfrage bis zum gespielten Gig. Mit Gage, Veranstalter und Notizen.'],
+        ['Infoblatt zum Auftritt', 'Ankunft, Soundcheck, Spielzeit, Adresse, Technik, Übernachtung. Alles auf einem Blatt.'],
+        ['Setlists', 'Eure Songs mit Länge. Setlists zusammenschieben, Gesamtzeit sehen, ausdrucken.'],
+        ['Adressbuch', 'Veranstalter, Clubs, Festivals, Agenturen. Durchsuchbar, alte Listen aus Excel übernehme ich.'],
+        ['Bandkasse', 'Einnahmen und Ausgaben, Kassenstand und Anteil pro Kopf.'],
+        ['Eigene Zugänge', 'Jedes Mitglied meldet sich selbst an. Rein kommt nur, wen ihr einladet.'],
       ],
     },
-    modulesLabel: 'Module',
+    addLabel: 'Dazu, wenn ihr wollt',
     onRequest: 'Preis auf Anfrage',
-    modules: [
-      ['Website', 'Eure eigene Bandseite. Termine kommen automatisch aus dem Kalender, Musik, Fotos und Texte pflegt ihr selbst. Eine alte Seite ziehe ich mit um.'],
-      ['Shop', 'Merch mit Varianten und Lagerbestand. Bezahlung per Überweisung oder PayPal, Bestellungen landen automatisch in der Kasse.'],
-      ['Pressemappe', 'Texte, Fotos, Rider, Logos, Musik und Videos für Veranstalter, auf Wunsch getrennt nach Band und Solo. Nur per Link erreichbar.'],
-      ['Newsletter', 'Anmeldung auf der Website mit Bestätigungsmail, Versand an eure Fans, auf Wunsch mit Geschenk-Song für neue Abonnenten.'],
-      ['Rechnungen', 'Fortlaufende Nummern, Kleinunternehmer oder mit Umsatzsteuer, als PDF. Nach der Zahlung direkt in der Kasse.'],
-      ['Pitch-Mails', 'Persönliche Booking-Anfragen aus einer Vorlage. Das System merkt sich, wen ihr wann angefragt habt.'],
+    groups: [
+      {
+        name: 'Nach außen',
+        items: [
+          ['Website', 'Eure eigene Seite. Termine kommen von selbst aus dem Kalender, Texte, Fotos und Musik ändert ihr selbst.'],
+          ['Shop', 'Merch mit Größen und Lagerbestand. Bezahlt wird per Überweisung oder PayPal.'],
+          ['Newsletter', 'Fans tragen sich auf der Website ein, ihr schreibt ihnen, wenn es was Neues gibt.'],
+          ['Pressemappe', 'Texte, Fotos, Rider und Logos für Veranstalter. Ein Link statt zehn Anhänge.'],
+        ],
+      },
+      {
+        name: 'Geld und Papierkram',
+        items: [
+          ['Rechnungen', 'Rechnungen für Gagen und Merch, mit fortlaufender Nummer, als PDF. Bezahlt heißt: steht in der Kasse.'],
+          ['Buchhaltung', 'Auswertung nach Jahr und Kategorie, Export als Excel-Datei für die Steuer oder den Steuerberater.'],
+          ['Dokumente', 'Verträge, Rider und Belege an einem Ort. Angebunden an euer Google Drive, ohne dass jeder das Passwort braucht.'],
+        ],
+      },
+      {
+        name: 'Booking und Tour',
+        items: [
+          ['Gemeinsames Postfach', 'Booking-Mails lesen und beantworten, direkt im Bandbereich. Ihr seht, wer zuständig ist.'],
+          ['Booking-Anfragen', 'Persönliche Mails an Veranstalter aus einer Vorlage. Ihr seht, wen ihr wann angefragt habt.'],
+          ['Tourplaner', 'Eure Auftritte und Kontakte auf der Karte. Zeigt, wo in der Nähe noch etwas gehen könnte.'],
+          ['Bus-Planer', 'Wer fährt, welcher Bus, ist er reserviert? Für jeden Auftritt auf einen Blick.'],
+        ],
+      },
     ],
   },
-  gang: {
-    kicker: 'Referenz',
-    h2: 'So sieht das komplett aus.',
-    name: 'Wolfgang „GANG“ Pfeuffer & The Lonely Wolves',
-    text: [
-      'Für GANG habe ich die alte Website von Jimdo umgezogen und alles in einem gebaut: Website, Shop, Newsletter, Pressemappe, Rechnungen und das Backend für alle fünf in der Band.',
-      'Termine, Musik, Fotos und Texte pflegt GANG selbst. Das Ganze läuft in seinem eigenen Cloudflare-Konto und dort im kostenlosen Kontingent.',
-    ],
-    link: 'gangmusic.de ansehen',
+  examples: {
+    kicker: 'Beispiele',
+    h2: 'Läuft schon. Bei echten Bands.',
     uses: 'Im Einsatz',
-  },
-  refs: {
-    h2: 'Außerdem',
     items: [
-      { name: 'Swallow’s Rose', href: 'https://swallowsrose.com', text: 'Das Band-Backend seit Monaten im echten Betrieb. Die Tourdaten auf der Website kommen direkt aus dem Kalender: einmal eintragen, überall aktuell.' },
-      { name: 'Kultur am Regen e. V.', text: 'Vereinsverwaltung für einen Kulturverein: Mitglieder, Beiträge, Rundmails mit Zustellüberwachung, Veranstaltungskalender.' },
-      { name: 'Diese Seite', href: '/', text: 'Meine eigene. Ich bin Autor und baue Software. Deshalb sitze ich bei Kulturprojekten auf beiden Seiten des Tischs, und wie eine Band tickt, muss mir keiner erklären.' },
+      {
+        name: 'Wolfgang „GANG“ Pfeuffer & The Lonely Wolves',
+        href: 'https://www.gangmusic.de',
+        link: 'gangmusic.de',
+        text: 'Website, Shop, Newsletter und Pressemappe in einem, dazu der Bandbereich für alle fünf. Vorher lief die Seite bei Jimdo. Heute pflegt GANG Termine, Musik und Fotos selbst, und der Betrieb läuft im kostenlosen Kontingent des Anbieters.',
+        uses: ['Bandbereich', 'Website', 'Shop', 'Newsletter', 'Pressemappe', 'Rechnungen', 'Booking-Anfragen', 'Tourplaner'],
+      },
+      {
+        name: 'Swallow’s Rose',
+        href: 'https://swallowsrose.com',
+        link: 'swallowsrose.com',
+        text: 'Der Bandbereich bis zur Buchhaltung: Kasse, Rechnungen und Auswertung für die Steuer, dazu das gemeinsame Postfach und die Dokumente aus Google Drive. Die Tourdaten auf der Website kommen direkt aus dem Kalender.',
+        uses: ['Bandbereich', 'Website', 'Rechnungen', 'Buchhaltung', 'Postfach', 'Dokumente', 'Booking-Anfragen', 'Tourplaner', 'Bus-Planer'],
+      },
     ],
-  },
-  ai: {
-    h2: 'Ihr habt schon was mit KI gebaut und kommt nicht weiter?',
-    lead: 'Das höre ich immer öfter. Einer aus der Band hat sich an einem Abend mit Lovable, Replit oder ChatGPT etwas zusammengeklickt. Es sieht gut aus, läuft zu siebzig Prozent, und dann hört es auf.',
-    body: 'Der Prototyp ist der leichte Teil. Was danach kommt, liefert keine KI auf Knopfdruck: eine Datenbank, die eure Daten auch nächstes Jahr noch hat. Ein Login, das nicht jeder umgeht. Mails, die im Posteingang landen statt im Spam. Datenschutz, der einer Nachfrage standhält. Und jemand, der das Ding in zwei Jahren noch reparieren kann.',
-    note: 'Schickt mir den Link. Ich schaue rein und sage euch ehrlich, ob man darauf aufbauen kann oder ob neu bauen schneller geht. Kostet nichts und dauert zwanzig Minuten.',
-  },
-  nots: {
-    h2: 'Was es nicht ist',
-    items: [
-      'Kein fremdes Portal. Alles läuft auf eurer Adresse, in eurem eigenen Konto, mit eurer eigenen Datenbank.',
-      'Kein Abo an mich. Ihr zahlt einmal. Das Hosting läuft bei euch: Bei GANG passt alles ins kostenlose Kontingent, je nach Umfang kommen ein paar Euro im Monat direkt beim Anbieter dazu.',
-      'Kein Ticketing.',
-      'Keine Rufbereitschaft. Wenn später etwas dazukommen soll, reden wir neu.',
-    ],
+    club: ['Auch für Vereine:', 'Für den Kultur am Regen e. V. läuft eine Vereinsverwaltung mit Mitgliedern, Beiträgen, Rundmails und Veranstaltungskalender.'],
   },
   steps: {
-    h2: 'Vier Schritte, dann läuft es.',
+    h2: 'So kommt ihr dazu',
     items: [
-      ['Ihr schreibt mir', 'Ein paar Zeilen reichen: was ihr macht, wie viele ihr seid, was am meisten nervt und welche Module ihr euch vorstellt. Ich antworte schriftlich und sage euch auch, wenn ich nicht helfen kann.'],
-      ['Ich richte ein', 'Ihr bekommt eine Einladung per Mail. Eure Termine und Kontakte sind schon drin, damit ihr nicht vor einem leeren System sitzt.'],
-      ['Eine Woche im Alltag', 'Ihr benutzt es für echte Gigs. Was hakt, sagt ihr mir, ich schraube nach. Das ist im Preis drin.'],
-      ['Übergabe', 'Zugänge, kurze Einweisung für die Band, Rechnung. Danach gehört das System euch.'],
+      ['Ihr schreibt mir', 'Zwei, drei Sätze reichen: wer ihr seid und was am meisten nervt. Ich sage euch ehrlich, ob ich helfen kann.'],
+      ['Ich richte alles ein', 'Eure Termine und Kontakte trage ich gleich mit ein. Ihr fangt nicht bei null an.'],
+      ['Ihr probiert es aus', 'Eine Woche im echten Bandalltag. Was hakt, sagt ihr mir, ich passe es an.'],
+      ['Es gehört euch', 'Kurze Einweisung für alle, dann läuft es in eurem eigenen Konto.'],
     ],
   },
   price: {
     h2: 'Was es kostet',
-    base: ['Grundpaket Band-Backend', '500 €', 'Festpreis für Einrichtung, Datenbank, Zugänge, Testwoche und Übergabe. Keine Stundenabrechnung, keine Nachforderung.'],
-    modules: ['Module', 'auf Anfrage', 'Schreibt mir, was ihr braucht. Ihr bekommt ein Angebot, bevor ich anfange.'],
-    note: 'Das liegt bewusst unter dem, was eine Agentur nimmt. Nicht weil es weniger wert ist, sondern weil das Fundament schon steht.',
+    rows: [
+      ['Grundpaket', '500 €', 'Einmal, zum Festpreis. Einrichtung, Testwoche und Einweisung sind drin.'],
+      ['Dazu', 'auf Anfrage', 'Ihr sagt mir, was ihr braucht, und bekommt ein Angebot, bevor ich anfange.'],
+      ['Jeden Monat', '0 € an mich', 'Kein Abo. Es läuft in eurem eigenen Konto, bei GANG komplett kostenlos. Bei mehr Umfang können ein paar Euro beim Anbieter dazukommen.'],
+    ],
+  },
+  faq: {
+    h2: 'Fragen, die oft kommen',
+    items: [
+      ['Müssen wir uns mit Technik auskennen?', 'Nein. Ihr bekommt eine Einladung per Mail und meldet euch an. Den Rest richte ich ein, und ich erkläre es euch einmal in Ruhe.'],
+      ['Brauchen wir dafür eine App?', 'Nein. Es läuft im Browser, am Handy genauso wie am Laptop.'],
+      ['Wem gehören unsere Daten?', 'Euch. Alles liegt in eurem eigenen Konto. Wenn ihr irgendwann aufhört, nehmt ihr alles mit.'],
+      ['Wer sieht was?', 'Den Bandbereich sehen nur die Leute, die ihr einladet. Auf die Website kommt nur, was ihr dafür freigebt.'],
+      ['Geht das auch für Vereine oder Solo-Musiker?', 'Ja. Für einen Kulturverein läuft schon eine Vereinsverwaltung, und bei GANG gibt es die Pressemappe getrennt für Band und Solo.'],
+      ['Einer von uns hat schon was mit KI gebaut.', 'Schickt mir den Link. Ich schaue rein und sage euch, ob man darauf aufbauen kann oder ob neu schneller geht. Kostet nichts.'],
+      ['Was, wenn später noch was dazukommen soll?', 'Dann schreibt ihr mir, und ihr bekommt dafür ein eigenes Angebot. Ein Wartungsvertrag ist nicht nötig.'],
+    ],
   },
   contact: {
-    h2: 'Schreibt mir, bevor ihr die nächste Tabelle anlegt.',
-    lead: 'Eine kurze Mail reicht: in welcher Band ihr spielt und was gerade am meisten nervt. Ich antworte schriftlich, meistens noch am selben Tag.',
-    subject: 'Backend für unsere Band',
+    h2: 'Erzählt mir, was bei euch gerade nervt.',
+    lead: 'Eine kurze Mail reicht: wer ihr seid und wo es hakt. Ich antworte schriftlich, meistens noch am selben Tag.',
+    subject: 'Bandbereich für unsere Band',
   },
 };
 
 const en: typeof de = {
-  kicker: 'Offer for bands and musicians',
-  h1: 'Your band runs on WhatsApp and a spreadsheet.',
-  deck: 'I build you your own backend where everyone sees the same thing. And if you like, the website, the shop and the press kit along with it. Everything in one place, everything in your own account.',
+  kicker: 'For bands and associations',
+  h1: 'Less admin. More music.',
+  deck: 'I build your band one shared place online. Dates, gigs, money and contacts in one spot, and everyone sees the same thing. If you like, your website and shop come with it.',
+  deck2: 'You don’t need to know anything about tech. If you can use WhatsApp, you can use this.',
   ctaMail: 'Write me',
-  ctaKit: 'What’s included',
-  stats: [
-    ['€500', 'base package, fixed price'],
-    ['2 days', 'until the backend runs'],
-    ['€0', 'subscription to me'],
-  ],
-  problem: {
-    h2: 'Questions every band asks once a week.',
-    asks: [
-      'Who actually has the promoter’s confirmation?',
-      'Which chat had the fee in it?',
-      'Who can make October 12th?',
-      'What did we play in Regensburg?',
-      'How much is in the kitty, and what does each of us get?',
+  ctaExamples: 'See examples',
+  mock: {
+    caption: 'Example: a gig in the band area, on a phone',
+    app: 'Band area',
+    date: 'Sat, 12 Oct · 8 pm',
+    title: 'Concert, Kulturbühne Regensburg',
+    status: 'confirmed',
+    fee: 'Fee €600',
+    who: 'Who can make it?',
+    whoNote: '3 yes, 1 maybe',
+    cash: 'Band kitty',
+    cashSum: '€1,240',
+    cashSplit: '€310 per head',
+    synced: 'In everyone’s phone calendar and on your website',
+  },
+  pairs: {
+    h2: 'Sound familiar?',
+    intro: 'In most bands the answers live in five WhatsApp groups and a spreadsheet exactly one person maintains. When that person is on holiday, the band stalls.',
+    then: 'How it works then',
+    items: [
+      ['Who can make October 12th?', 'Everyone taps yes, maybe or no. You see at a glance whether everybody can make it, without anyone asking ten times.'],
+      ['Is the gig confirmed or not?', 'Every gig has a clear status: enquired, offered, confirmed, played. With fee and contact person, visible to all.'],
+      ['Is the date on the website yet?', 'You enter it once. It shows up in everyone’s phone calendar and, if you like, on your website.'],
+      ['When is soundcheck, and where do we park?', 'Each gig gets an info sheet with times, address, directions and hotel search. Print it or keep it on your phone.'],
+      ['How much is in the kitty, and what does each of us get?', 'You enter income and expenses, the kitty does the maths. Including what each member is owed.'],
+      ['Who answered the promoter’s mail?', 'One shared band inbox. Everyone can read and reply, and you see who is handling it.'],
     ],
-    note: 'In most bands the answers live in five WhatsApp groups and a spreadsheet exactly one person maintains. When that person is on holiday, the band stalls.',
   },
   kit: {
-    h2: 'One base package. Plus what you need.',
-    intro: 'The backend is the base for everyone. Everything else you add when you need it. None of it is a wishlist: every module is already running in real use.',
+    h2: 'What you get',
+    intro: 'A base package every band needs. Everything else you add when it fits. None of it is a promise for later: every piece already runs for a real band.',
     base: {
       label: 'Base package',
-      name: 'Band backend',
+      name: 'Your band area',
       price: '€500',
       priceNote: 'fixed price',
       rows: [
-        ['Calendar and iCal', 'Gigs, rehearsals, dates. Every member subscribes to the band calendar on their own phone.'],
-        ['Scheduling', '“When can everyone make it?” for the coming weeks, yes or no per date, polls like Doodle.'],
-        ['Booking pipeline', 'Enquiry, offer, confirmed, played. With fee, promoter and reason for a cancellation.'],
-        ['Gig sheets', 'The show-day page: get-in, stage time, address, backline, with route and hotel search.'],
-        ['Setlists', 'Song library, setlists by drag and drop, total length, print view.'],
-        ['Contacts', 'Promoters, venues, festivals, agencies. Searchable, with import from Excel or Sheets.'],
-        ['Cash book', 'Income, expenses, fee split per head, import from SumUp for example.'],
-        ['Tour planner', 'Map with gigs and contacts, tour suggestions by radius and time frame.'],
-        ['Login', 'Invitation only, with separate access for every band member.'],
+        ['Calendar on your phone', 'Gigs, rehearsals, dates. They show up in every member’s calendar automatically.'],
+        ['Who can make it?', 'Yes, maybe, no per date. Plus polls for finding a new date, like Doodle.'],
+        ['Gigs', 'From the first enquiry to the gig you played. With fee, promoter and notes.'],
+        ['Gig info sheet', 'Arrival, soundcheck, stage time, address, tech, accommodation. All on one sheet.'],
+        ['Setlists', 'Your songs with their length. Drag setlists together, see the total, print them.'],
+        ['Address book', 'Promoters, clubs, festivals, agencies. Searchable, and I bring over your old Excel lists.'],
+        ['Band kitty', 'Income and expenses, balance and share per head.'],
+        ['Own logins', 'Every member signs in personally. Only the people you invite get in.'],
       ],
     },
-    modulesLabel: 'Modules',
+    addLabel: 'Add if you like',
     onRequest: 'Price on request',
-    modules: [
-      ['Website', 'Your own band site. Dates come straight from the calendar, music, photos and texts you maintain yourselves. I move an old site over.'],
-      ['Shop', 'Merch with variants and stock. Payment by bank transfer or PayPal, orders go straight into the cash book.'],
-      ['Press kit', 'Texts, photos, rider, logos, music and videos for promoters, split by band and solo if you like. Reachable by link only.'],
-      ['Newsletter', 'Sign-up on the website with confirmation mail, mailings to your fans, optionally with a gift song for new subscribers.'],
-      ['Invoices', 'Sequential numbers, small-business or with VAT, as PDF. Booked into the cash book once paid.'],
-      ['Pitch mails', 'Personal booking enquiries from a template. The system remembers who you asked and when.'],
+    groups: [
+      {
+        name: 'Facing out',
+        items: [
+          ['Website', 'Your own site. Dates come straight from the calendar, texts, photos and music you change yourselves.'],
+          ['Shop', 'Merch with sizes and stock. Payment by bank transfer or PayPal.'],
+          ['Newsletter', 'Fans sign up on the website, you write to them when there is news.'],
+          ['Press kit', 'Texts, photos, rider and logos for promoters. One link instead of ten attachments.'],
+        ],
+      },
+      {
+        name: 'Money and paperwork',
+        items: [
+          ['Invoices', 'Invoices for fees and merch, numbered in sequence, as PDF. Paid means: booked into the kitty.'],
+          ['Bookkeeping', 'Reports by year and category, export as an Excel file for your tax return or your accountant.'],
+          ['Documents', 'Contracts, riders and receipts in one place. Connected to your Google Drive, without everyone needing the password.'],
+        ],
+      },
+      {
+        name: 'Booking and touring',
+        items: [
+          ['Shared inbox', 'Read and answer booking mail right inside the band area. You see who is in charge.'],
+          ['Booking enquiries', 'Personal mails to promoters from a template. You see who you asked and when.'],
+          ['Tour planner', 'Your gigs and contacts on a map. Shows where else nearby something might work.'],
+          ['Van planner', 'Who drives, which van, is it booked? For every gig at a glance.'],
+        ],
+      },
     ],
   },
-  gang: {
-    kicker: 'Reference',
-    h2: 'This is what the full set looks like.',
-    name: 'Wolfgang “GANG” Pfeuffer & The Lonely Wolves',
-    text: [
-      'For GANG I moved the old website off Jimdo and built everything in one: website, shop, newsletter, press kit, invoices and the backend for all five in the band.',
-      'GANG maintains dates, music, photos and texts himself. It all runs in his own Cloudflare account, within the free tier.',
-    ],
-    link: 'Visit gangmusic.de',
+  examples: {
+    kicker: 'Examples',
+    h2: 'Already running. For real bands.',
     uses: 'In use',
-  },
-  refs: {
-    h2: 'Also',
     items: [
-      { name: 'Swallow’s Rose', href: 'https://swallowsrose.com', text: 'The band backend in real use for months. The tour dates on the website come straight from the calendar: enter once, current everywhere.' },
-      { name: 'Kultur am Regen e. V.', text: 'Membership administration for a cultural association: members, dues, bulk mail with delivery tracking, event calendar.' },
-      { name: 'This site', href: '/en/', text: 'My own. I am an author and I build software. That is why I sit on both sides of the table on cultural projects, and nobody has to explain to me how a band works.' },
+      {
+        name: 'Wolfgang “GANG” Pfeuffer & The Lonely Wolves',
+        href: 'https://www.gangmusic.de',
+        link: 'gangmusic.de',
+        text: 'Website, shop, newsletter and press kit in one, plus the band area for all five. The site used to run on Jimdo. Today GANG maintains dates, music and photos himself, and hosting runs within the provider’s free tier.',
+        uses: ['Band area', 'Website', 'Shop', 'Newsletter', 'Press kit', 'Invoices', 'Booking enquiries', 'Tour planner'],
+      },
+      {
+        name: 'Swallow’s Rose',
+        href: 'https://swallowsrose.com',
+        link: 'swallowsrose.com',
+        text: 'The band area all the way to bookkeeping: kitty, invoices and reports for the tax return, plus the shared inbox and the documents from Google Drive. The tour dates on the website come straight from the calendar.',
+        uses: ['Band area', 'Website', 'Invoices', 'Bookkeeping', 'Inbox', 'Documents', 'Booking enquiries', 'Tour planner', 'Van planner'],
+      },
     ],
-  },
-  ai: {
-    h2: 'You already built something with AI and got stuck?',
-    lead: 'I hear this more and more. Someone in the band spent an evening with Lovable, Replit or ChatGPT and clicked something together. It looks good, works seventy percent of the way, and then it stops.',
-    body: 'The prototype is the easy part. What comes after it, no AI hands you at the push of a button: a database that still holds your data next year. A login not everyone can walk around. Mail that lands in the inbox instead of spam. Data protection that survives being questioned. And someone who can still repair the thing in two years.',
-    note: 'Send me the link. I’ll look at it and tell you honestly whether it can be built on or whether starting over is faster. Costs nothing and takes twenty minutes.',
-  },
-  nots: {
-    h2: 'What it is not',
-    items: [
-      'Not somebody else’s portal. Everything runs on your address, in your own account, with your own database.',
-      'No subscription to me. You pay once. Hosting runs on your side: for GANG everything fits the free tier, depending on scope a few euros a month may come on top, paid directly to the provider.',
-      'No ticketing.',
-      'No on-call support. If something should be added later, we talk again.',
-    ],
+    club: ['For associations too:', 'Kultur am Regen e. V., a cultural association, runs on a membership tool with members, dues, bulk mail and an event calendar.'],
   },
   steps: {
-    h2: 'Four steps and it runs.',
+    h2: 'How you get there',
     items: [
-      ['You write to me', 'A few lines are enough: what you do, how many of you there are, what annoys you most and which modules you have in mind. I answer in writing and tell you if I can’t help.'],
-      ['I set it up', 'You get an invitation by mail. Your dates and contacts are already in there, so you are not staring at an empty system.'],
-      ['One week of real use', 'You use it for actual gigs. Whatever grates, you tell me and I adjust. That is included in the price.'],
-      ['Handover', 'Access, a short walkthrough for the band, invoice. After that the system is yours.'],
+      ['You write to me', 'Two or three sentences are enough: who you are and what annoys you most. I tell you honestly whether I can help.'],
+      ['I set everything up', 'I enter your dates and contacts right away. You don’t start from zero.'],
+      ['You try it out', 'One week of real band life. Whatever grates, you tell me and I adjust it.'],
+      ['It’s yours', 'A short walkthrough for everyone, then it runs in your own account.'],
     ],
   },
   price: {
     h2: 'What it costs',
-    base: ['Base package, band backend', '€500', 'Fixed price for setup, database, access, test week and handover. No hourly billing, no follow-up invoice.'],
-    modules: ['Modules', 'on request', 'Tell me what you need. You get a quote before I start.'],
-    note: 'That is deliberately below what an agency charges. Not because it is worth less, but because the foundation already exists.',
+    rows: [
+      ['Base package', '€500', 'Once, at a fixed price. Setup, test week and walkthrough included.'],
+      ['Add-ons', 'on request', 'Tell me what you need and you get a quote before I start.'],
+      ['Every month', '€0 to me', 'No subscription. It runs in your own account, for GANG entirely free. With more scope a few euros may go to the provider.'],
+    ],
+  },
+  faq: {
+    h2: 'Questions that come up a lot',
+    items: [
+      ['Do we need to know about tech?', 'No. You get an invitation by mail and sign in. I set up the rest and walk you through it once, calmly.'],
+      ['Do we need an app?', 'No. It runs in the browser, on a phone just as on a laptop.'],
+      ['Who owns our data?', 'You do. Everything sits in your own account. If you ever stop, you take it all with you.'],
+      ['Who sees what?', 'Only the people you invite see the band area. Only what you release goes on the website.'],
+      ['Does it work for associations or solo musicians?', 'Yes. A cultural association already runs on a membership tool, and GANG has separate press kits for band and solo.'],
+      ['One of us already built something with AI.', 'Send me the link. I’ll look at it and tell you whether it can be built on or whether starting over is faster. Costs nothing.'],
+      ['What if we want more later?', 'Then you write to me and get a separate quote for it. No maintenance contract needed.'],
+    ],
   },
   contact: {
-    h2: 'Write before you start the next spreadsheet.',
-    lead: 'A short mail is enough: which band you play in and what is grating most right now. I reply in writing, usually the same day.',
-    subject: 'A backend for our band',
+    h2: 'Tell me what’s annoying you right now.',
+    lead: 'A short mail is enough: who you are and where things get stuck. I reply in writing, usually the same day.',
+    subject: 'A band area for our band',
   },
 };
 
 const c = lang === 'en' ? en : de;
 const mailHref = `mailto:${mail}?subject=${encodeURIComponent(c.contact.subject)}`;
 const ext = { target: '_blank', rel: 'noopener' };
+const who = [['A', 'y'], ['B', 'y'], ['C', 'y'], ['D', 'm']];
 ---
 
 <section class="o-hero night">
+  <div class="wrap o-hero-grid">
+    <div>
+      <p class="kicker">{c.kicker}</p>
+      <h1 class="display">{c.h1.split(/(?<=\.) /).map(l => <span>{l}</span>)}</h1>
+      <p class="o-deck">{c.deck}</p>
+      <p class="o-deck2">{c.deck2}</p>
+      <div class="actions">
+        <a href={mailHref} class="btn">{c.ctaMail}</a>
+        <a href="#beispiele" class="btn btn--line">{c.ctaExamples}</a>
+      </div>
+    </div>
+
+    <figure class="mock">
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <p class="m-app">{c.mock.app}</p>
+          <div class="m-card">
+            <p class="m-date">{c.mock.date}</p>
+            <p class="m-title">{c.mock.title}</p>
+            <p class="m-meta"><span class="m-pill">{c.mock.status}</span>{c.mock.fee}</p>
+            <p class="m-label">{c.mock.who}</p>
+            <div class="m-who">
+              <ul>{who.map(([n, s]) => <li class={`m-${s}`}>{n}</li>)}</ul>
+              <span>{c.mock.whoNote}</span>
+            </div>
+          </div>
+          <div class="m-card m-cash">
+            <p class="m-label">{c.mock.cash}</p>
+            <p class="m-sum">{c.mock.cashSum}</p>
+            <p class="m-meta">{c.mock.cashSplit}</p>
+          </div>
+          <p class="m-sync"><span>✓</span>{c.mock.synced}</p>
+        </div>
+      </div>
+      <figcaption>{c.mock.caption}</figcaption>
+    </figure>
+  </div>
   <div class="wrap">
-    <p class="kicker">{c.kicker}</p>
-    <h1 class="display">{c.h1}</h1>
-    <p class="o-deck">{c.deck}</p>
-    <div class="actions">
-      <a href={mailHref} class="btn">{c.ctaMail}</a>
-      <a href="#baukasten" class="btn btn--line">{c.ctaKit}</a>
-    </div>
-    <SignalLine class="hero-line" height={48} pause={0.44} quietAt={0.5} />
-    <div class="stats">
-      {c.stats.map(([n, l]) => <div><strong>{n}</strong><span>{l}</span></div>)}
-    </div>
+    <SignalLine class="hero-line o-line" height={48} pause={0.44} quietAt={0.5} />
   </div>
 </section>
 
 <section class="o-section">
-  <div class="wrap o-split">
-    <h2 class="display o-h2">{c.problem.h2}</h2>
-    <div>
-      <ul class="asks">{c.problem.asks.map(a => <li>{a}</li>)}</ul>
-      <p class="o-note">{c.problem.note}</p>
+  <div class="wrap">
+    <div class="o-head">
+      <h2 class="display o-h2">{c.pairs.h2}</h2>
+      <p>{c.pairs.intro}</p>
     </div>
+    <ul class="pairs">
+      {c.pairs.items.map(([q, a]) => (
+        <li>
+          <p class="pair-q">{q}</p>
+          <p class="pair-a"><span>{c.pairs.then}</span>{a}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -281,69 +384,41 @@ const ext = { target: '_blank', rel: 'noopener' };
       </dl>
     </div>
 
-    <p class="kicker o-modules-label">{c.kit.modulesLabel}</p>
-    <ul class="modules">
-      {c.kit.modules.map(([name, text]) => (
-        <li>
-          <span class="plus" aria-hidden="true">+</span>
-          <h3>{name}</h3>
-          <p>{text}</p>
-          <p class="on-request">{c.kit.onRequest}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class="o-gang night">
-  <div class="wrap o-split">
-    <div>
-      <p class="kicker">{c.gang.kicker}</p>
-      <h2 class="display o-h2">{c.gang.h2}</h2>
+    <div class="add-head">
+      <p class="kicker">{c.kit.addLabel}</p>
+      <p class="on-request">{c.kit.onRequest}</p>
     </div>
-    <div>
-      <p class="gang-name">{c.gang.name}</p>
-      {c.gang.text.map(p => <p class="gang-text">{p}</p>)}
-      <p class="gang-uses">
-        <span>{c.gang.uses}:</span>
-        {[c.kit.base.name, ...c.kit.modules.map(([n]) => n)].map(n => <b>{n}</b>)}
-      </p>
-      <div class="actions">
-        <a href="https://www.gangmusic.de" class="btn" {...ext}>{c.gang.link} ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="o-section">
-  <div class="wrap o-split">
-    <h2 class="display o-h2 o-h2--small">{c.refs.h2}</h2>
-    <dl class="refs">
-      {c.refs.items.map(r => (
-        <div>
-          <dt>{r.href ? <a href={r.href} {...(r.href.startsWith('http') ? ext : {})}>{r.name}{r.href.startsWith('http') ? ' ↗' : ''}</a> : r.name}</dt>
-          <dd>{r.text}</dd>
+    <div class="groups">
+      {c.kit.groups.map(g => (
+        <div class="group">
+          <h3>{g.name}</h3>
+          <dl>
+            {g.items.map(([dt, dd]) => <div><dt><span class="plus" aria-hidden="true">+</span>{dt}</dt><dd>{dd}</dd></div>)}
+          </dl>
         </div>
       ))}
-    </dl>
-  </div>
-</section>
-
-<section class="o-section o-ai">
-  <div class="wrap o-split">
-    <h2 class="display o-h2 o-h2--small">{c.ai.h2}</h2>
-    <div class="o-prose">
-      <p class="o-lead">{c.ai.lead}</p>
-      <p>{c.ai.body}</p>
-      <p class="o-note">{c.ai.note}</p>
     </div>
   </div>
 </section>
 
-<section class="o-section">
-  <div class="wrap o-split">
-    <h2 class="display o-h2 o-h2--small">{c.nots.h2}</h2>
-    <ul class="nots">{c.nots.items.map(i => <li>{i}</li>)}</ul>
+<section id="beispiele" class="o-examples night">
+  <div class="wrap">
+    <p class="kicker">{c.examples.kicker}</p>
+    <h2 class="display o-h2">{c.examples.h2}</h2>
+    <div class="ex-grid">
+      {c.examples.items.map(x => (
+        <article class="ex">
+          <h3>{x.name}</h3>
+          <p class="ex-text">{x.text}</p>
+          <p class="ex-uses">
+            <span>{c.examples.uses}:</span>
+            {x.uses.map(u => <b>{u}</b>)}
+          </p>
+          <a href={x.href} class="btn" {...ext}>{x.link} ↗</a>
+        </article>
+      ))}
+    </div>
+    <p class="ex-club"><strong>{c.examples.club[0]}</strong> {c.examples.club[1]}</p>
   </div>
 </section>
 
@@ -365,18 +440,24 @@ const ext = { target: '_blank', rel: 'noopener' };
 <section class="o-section o-price">
   <div class="wrap o-split">
     <h2 class="display o-h2 o-h2--small">{c.price.h2}</h2>
-    <div>
-      <dl class="prices">
-        {[c.price.base, c.price.modules].map(([name, amount, note]) => (
-          <div>
-            <dt>{name}</dt>
-            <dd class="amount">{amount}</dd>
-            <dd class="price-note">{note}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="o-note">{c.price.note}</p>
-    </div>
+    <dl class="prices">
+      {c.price.rows.map(([name, amount, note]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd class="amount">{amount}</dd>
+          <dd class="price-note">{note}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<section class="o-section">
+  <div class="wrap o-split">
+    <h2 class="display o-h2 o-h2--small">{c.faq.h2}</h2>
+    <dl class="faq">
+      {c.faq.items.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}
+    </dl>
   </div>
 </section>
 
@@ -391,20 +472,124 @@ const ext = { target: '_blank', rel: 'noopener' };
 <style>
   .o-hero { padding: 5rem 0 0; }
   .o-hero .kicker { color: var(--on-night-muted); }
+  .o-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 4rem;
+    align-items: center;
+  }
   .o-hero h1 {
-    font-size: clamp(2.8rem, 7.5vw, 6.2rem);
+    font-size: clamp(3rem, 7.5vw, 6.4rem);
     color: var(--on-night-strong);
-    max-width: 11em;
+    max-width: 9em;
     text-wrap: balance;
   }
+  .o-hero h1 span { display: block; }
   .o-deck {
     margin-top: 1.8rem;
     font-size: clamp(1.15rem, 1.6vw, 1.35rem);
     line-height: 1.5;
-    max-width: 32em;
+    max-width: 30em;
   }
+  .o-deck2 { margin-top: 0.9rem; max-width: 30em; color: var(--on-night-muted); }
   .o-hero .actions { margin-top: 2rem; }
-  .o-hero .stats { margin-top: 0.5rem; }
+  .o-line { margin-top: 3.5rem; }
+
+  /* Example screen: a plain phone outline with three cards. Fictional data. */
+  .mock { margin: 0; justify-self: center; width: 100%; max-width: 300px; }
+  .phone {
+    border: 2px solid var(--night-dim);
+    border-radius: 34px;
+    padding: 10px;
+    background: var(--night-2);
+  }
+  .screen {
+    background: var(--paper);
+    border-radius: 25px;
+    padding: 1.1rem 0.9rem 1rem;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .m-app {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    margin: 0 0.2rem 0.8rem;
+  }
+  .m-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 0.8rem 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+  .m-date { color: var(--muted); font-size: 0.75rem; }
+  .m-title { font-weight: 500; font-size: 0.92rem; margin: 0.15rem 0 0.45rem; }
+  .m-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); }
+  .m-pill {
+    background: #dcebdc;
+    color: #24502e;
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .m-label { color: var(--muted); font-size: 0.72rem; margin-top: 0.7rem; }
+  .m-cash .m-label { margin-top: 0; }
+  .m-who { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.35rem; }
+  .m-who ul { list-style: none; display: flex; }
+  .m-who li {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 2px solid #fff;
+    margin-right: -6px;
+  }
+  .m-who .m-y { background: #cfe5cf; color: #24502e; }
+  .m-who .m-m { background: #f6e2b3; color: #6b4a08; }
+  .m-who span { margin-left: 0.4rem; color: var(--ink-soft); font-size: 0.75rem; }
+  .m-sum {
+    font-family: var(--display);
+    font-weight: 750;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0.1rem 0 0.1rem;
+  }
+  .m-sync {
+    display: flex;
+    gap: 0.5rem;
+    align-items: start;
+    padding: 0.3rem 0.3rem 0;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+  .m-sync span {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--mark);
+    color: var(--night);
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .mock figcaption {
+    margin-top: 0.9rem;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--on-night-muted);
+  }
 
   .o-section { padding: 6rem 0; }
   .o-section + .o-section { border-top: 1px solid var(--rule); }
@@ -423,29 +608,42 @@ const ext = { target: '_blank', rel: 'noopener' };
   }
   .o-head {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: 3rem;
     align-items: end;
-    margin-bottom: 3.5rem;
+    margin-bottom: 3rem;
   }
-  .o-head p { font-size: 1.1rem; }
-  .o-note { color: var(--muted); margin-top: 1.4rem; max-width: 34em; }
-  .o-lead { font-size: 1.25rem; color: var(--ink); }
-  .o-prose p + p { margin-top: 1em; }
-  .o-prose { max-width: 34em; }
+  .o-head p { font-size: 1.1rem; max-width: 30em; }
 
-  .asks { list-style: none; border-top: 2px solid var(--ink); }
-  .asks li {
+  /* Everyday question, then how it works afterwards. */
+  .pairs {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2.5rem;
+  }
+  .pairs li { border-top: 2px solid var(--ink); padding: 1.1rem 0 2.4rem; }
+  .pair-q {
     font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 1.9vw, 1.55rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     color: var(--ink);
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--rule);
+    text-wrap: balance;
+  }
+  .pair-a { margin-top: 0.9rem; font-size: 1rem; line-height: 1.5; }
+  .pair-a span {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
   }
 
-  /* Kit: the base package as one framed block, modules as a ruled grid. */
+  /* Kit: the base package as one framed block, add-ons in three groups. */
   .base {
     border: 2px solid var(--ink);
     padding: 2rem 2.2rem 1.4rem;
@@ -460,13 +658,13 @@ const ext = { target: '_blank', rel: 'noopener' };
     border-bottom: 2px solid var(--ink);
   }
   .base-head .kicker { color: var(--muted); margin-bottom: 0.6rem; }
-  .base h3, .modules h3, .steps h3 {
+  .base h3, .group h3, .steps h3, .ex h3 {
     font-family: var(--display);
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--ink);
-    line-height: 1.05;
+    line-height: 1.08;
   }
+  .base h3, .group h3, .steps h3 { color: var(--ink); }
   .base h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
   .base-price { text-align: right; font-family: var(--sans); color: var(--muted); }
   .base-price strong {
@@ -481,98 +679,75 @@ const ext = { target: '_blank', rel: 'noopener' };
   }
   .base-rows {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0 2rem;
   }
   .base-rows div { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-  .base-rows dt { font-family: var(--sans); font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
-  .base-rows dd { font-size: 1rem; line-height: 1.45; }
+  .base-rows dt, .group dt { font-family: var(--sans); font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .base-rows dd, .group dd { font-size: 0.98rem; line-height: 1.45; }
 
-  .o-modules-label { margin: 3.5rem 0 0; color: var(--muted); }
-  .modules {
-    list-style: none;
+  .add-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 3.5rem 0 1rem;
+  }
+  .add-head .kicker { color: var(--muted); }
+  .on-request { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); }
+  .groups {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 2.5rem;
   }
-  .modules li {
-    position: relative;
-    border-top: 2px solid var(--ink);
-    padding: 1.2rem 0 2.2rem;
-  }
-  .modules .plus {
-    position: absolute;
-    top: 1rem;
-    right: 0;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.6rem;
-    line-height: 1;
-    color: var(--muted);
-  }
-  .modules h3 { font-size: 1.55rem; margin-bottom: 0.5rem; }
-  .modules p { font-size: 1rem; line-height: 1.5; }
-  .on-request {
-    margin-top: 0.8rem;
-    font-family: var(--sans);
-    font-size: 0.85rem !important;
-    color: var(--muted);
-  }
+  .group { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+  .group h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .group dl div { padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+  .plus { color: var(--accent); font-weight: 700; margin-right: 0.35rem; }
 
-  .o-gang { padding: 6rem 0; }
-  .o-gang .kicker { color: var(--on-night-muted); }
-  .gang-name {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: var(--on-night-strong);
-    margin-bottom: 1.2rem;
+  /* Examples */
+  .o-examples { padding: 6rem 0; }
+  .o-examples .kicker { color: var(--on-night-muted); }
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
   }
-  .gang-text { max-width: 34em; }
-  .gang-text + .gang-text { margin-top: 0.9em; }
-  .gang-uses {
-    margin: 1.8rem 0 2rem;
+  .ex {
+    border-top: 2px solid var(--on-night);
+    padding-top: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .ex h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); color: var(--on-night-strong); }
+  .ex-text { margin-top: 0.9rem; max-width: 32em; }
+  .ex-uses {
+    margin: 1.4rem 0 1.8rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
     align-items: center;
     font-family: var(--sans);
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     color: var(--on-night-muted);
   }
-  .gang-uses b {
+  .ex-uses b {
     font-weight: 500;
     color: var(--on-night);
     border: 1px solid var(--night-dim);
     border-radius: 999px;
-    padding: 0.3rem 0.75rem;
+    padding: 0.28rem 0.7rem;
   }
-
-  .refs div { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
-  .refs div:first-child { border-top: 2px solid var(--ink); }
-  .refs dt { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.015em; color: var(--ink); }
-  .refs dt a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  .refs dt a:hover { color: var(--accent); }
-  .refs dd { margin-top: 0.3rem; max-width: 34em; }
-
-  .nots { list-style: none; border-top: 2px solid var(--ink); }
-  .nots li {
-    padding: 0.9rem 0 0.9rem 2rem;
-    border-bottom: 1px solid var(--rule);
-    position: relative;
-    max-width: 38em;
+  .ex .btn { margin-top: auto; }
+  .ex-club {
+    margin-top: 3.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--night-line);
+    max-width: 44em;
+    color: var(--on-night-muted);
   }
-  .nots li::before {
-    content: '×';
-    position: absolute;
-    left: 0;
-    top: 0.75rem;
-    font-family: var(--display);
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .ex-club strong { color: var(--on-night); font-family: var(--sans); font-weight: 500; }
 
   .steps {
     list-style: none;
@@ -607,13 +782,18 @@ const ext = { target: '_blank', rel: 'noopener' };
   .prices .amount {
     font-family: var(--display);
     font-weight: 750;
-    font-size: 1.8rem;
+    font-size: 1.7rem;
     letter-spacing: -0.02em;
     color: var(--ink);
     text-align: right;
     font-variant-numeric: lining-nums;
   }
   .prices .price-note { grid-column: 1 / -1; max-width: 34em; }
+
+  .faq div { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  .faq div:first-child { border-top: 2px solid var(--ink); }
+  .faq dt { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.015em; color: var(--ink); }
+  .faq dd { margin-top: 0.35rem; max-width: 34em; }
 
   .o-contact-h2 {
     font-size: clamp(2.4rem, 6vw, 5rem);
@@ -622,19 +802,24 @@ const ext = { target: '_blank', rel: 'noopener' };
     text-wrap: balance;
   }
 
+  @media (max-width: 1060px) {
+    .base-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 960px) {
-    .base-rows, .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pairs, .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
-    .o-split, .o-head { grid-template-columns: 1fr; gap: 2rem; }
-    .o-section, .o-gang { padding: 4.5rem 0; }
+    .o-hero-grid, .o-split, .o-head, .ex-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .o-hero-grid { gap: 3rem; }
+    .o-section, .o-examples { padding: 4.5rem 0; }
     .o-hero { padding-top: 3rem; }
   }
   @media (max-width: 620px) {
     .base { padding: 1.4rem 1.2rem 1rem; }
     .base-head { flex-direction: column; gap: 1rem; }
     .base-price { text-align: left; }
-    .base-rows, .modules, .steps { grid-template-columns: 1fr; }
+    .base-rows, .pairs, .groups, .steps { grid-template-columns: 1fr; }
+    .add-head { flex-direction: column; gap: 0.3rem; }
   }
 </style>

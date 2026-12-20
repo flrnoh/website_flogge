@@ -2,1125 +2,239 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Picture } from 'astro:assets';
 import portraitImg from '../../assets/florian-portrait.jpg';
+import '../../styles/home.css';
+
+const amazonStille = 'https://amzn.eu/d/03jpl294';
+const bodStille = 'https://buchshop.bod.de/du-hoerst-es-erst-wenn-es-still-wird-florian-obermeier-9783696376215';
+const amazonKi = 'https://www.amazon.de/Warum-kein-Hype-ist-grundlegend/dp/3695173246';
+const bodKi = 'https://buchshop.bod.de/warum-ki-kein-hype-ist-florian-obermeier-9783695173242';
 ---
 
 <BaseLayout
-  title="Florian Obermeier — Author"
-  description="Two books, two poles. Florian Obermeier writes about technology that is changing the world — and about what lies beneath the noise."
+  title="Florian Obermeier, Author"
+  description="Florian Obermeier writes about artificial intelligence and about what happens when you stop functioning. Two books, one of them with its own soundtrack."
   lang="en"
   alternateUrl="/"
 >
 
-<style>
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 6rem 2.5rem 4rem;
-    max-width: 1100px;
-    margin: 0 auto;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-eyebrow {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.32em;
-    color: var(--teal);
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    width: 28px;
-    height: 1px;
-    background: var(--teal);
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-size: clamp(2.8rem, 9vw, 6.5rem);
-    font-weight: 400;
-    color: var(--text-heading);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 2rem;
-  }
-  .hero h1 .amp {
-    font-style: italic;
-    color: var(--text-muted);
-    font-weight: 400;
-    padding: 0 0.1em;
-  }
-  .hero h1 .stille {
-    font-style: italic;
-    background: linear-gradient(120deg, var(--gold) 30%, #f5d28e 70%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .hero-sub {
-    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-    color: var(--text);
-    max-width: 600px;
-    line-height: 1.7;
-    margin-bottom: 3rem;
-  }
-  .hero-sub em {
-    font-style: italic;
-    color: var(--text-heading);
-  }
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.85rem 1.5rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    color: var(--text-heading);
-    text-decoration: none;
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-    transition: border-color 0.3s, background 0.3s, transform 0.3s;
-    background: rgba(255,255,255,0.02);
-  }
-  .btn:hover {
-    border-color: var(--teal);
-    background: rgba(45, 212, 191, 0.08);
-    transform: translateY(-1px);
-  }
-  .btn .arrow { transition: transform 0.3s; }
-  .btn:hover .arrow { transform: translateX(3px); }
-  .btn--ghost {
-    border-color: transparent;
-    background: transparent;
-    color: var(--text-muted);
-  }
-  .btn--ghost:hover {
-    color: var(--text-heading);
-    border-color: var(--line-strong);
-    background: transparent;
-  }
+<div class="wrap">
+  <section class="intro">
+    <div class="intro-text">
+      <p class="intro-place">Author, Bavarian Forest</p>
+      <h1>I write about artificial intelligence. And about what happens when you stop functioning.</h1>
+      <p class="intro-lede">Two books so far, both in German. A non-fiction book on why AI is not just hype. And a memoir about the time my body decided it had had enough, which comes with 16 songs.</p>
+      <div class="actions">
+        <a href="#buecher" class="btn">See the books</a>
+        <a href="#soundtrack" class="textlink">Listen to the foreword</a>
+      </div>
+    </div>
+    <figure class="intro-photo">
+      <Picture
+        src={portraitImg}
+        formats={['avif', 'webp']}
+        widths={[400, 600, 800, 1100]}
+        sizes="(max-width: 820px) 100vw, 420px"
+        alt="Florian Obermeier"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </section>
 
-  .hero-eyebrow,
-  .hero h1,
-  .hero-sub,
-  .hero-cta {
-    position: relative;
-    z-index: 2;
-  }
+  <section id="buecher" class="section">
+    <header class="section-head">
+      <h2>Books</h2>
+      <p>2025 and 2026, published by BoD, in German</p>
+    </header>
 
-  /* Portrait — right-side bleed, feathered mask, duotone tint, grain */
-  .hero-portrait {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: calc(50% - 50vw);
-    width: min(720px, 60vw);
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 16%, rgba(0,0,0,0.32) 36%, rgba(0,0,0,0.78) 58%, #000 76%);
-            mask-image: linear-gradient(90deg, transparent 0%, transparent 16%, rgba(0,0,0,0.32) 36%, rgba(0,0,0,0.78) 58%, #000 76%);
-  }
-  .hero-portrait picture {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .hero-portrait img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 32%;
-    filter: saturate(0.72) contrast(1.06) brightness(0.86);
-    transform: scale(1.06);
-    transform-origin: 50% 25%;
-    display: block;
-  }
-  .hero-portrait::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(72% 55% at 65% 22%, rgba(232, 169, 72, 0.32), transparent 65%),
-      radial-gradient(60% 65% at 32% 80%, rgba(45, 212, 191, 0.18), transparent 70%),
-      linear-gradient(180deg, transparent 30%, rgba(10,10,11,0.45) 100%);
-    mix-blend-mode: overlay;
-    pointer-events: none;
-  }
-  .hero-portrait-grain {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.22;
-    mix-blend-mode: overlay;
-    pointer-events: none;
-  }
+    <span id="stille-kaufen"></span>
+    <span id="erinnerung"></span>
+    <article class="book" id="stille">
+      <div class="book-cover">
+        <img src="/cover-stille.jpg" alt="Cover: You Only Hear It When It Falls Silent" width="1071" height="1700" loading="lazy" />
+      </div>
+      <div>
+        <p class="book-kind"><span class="new">New</span>Memoir with soundtrack</p>
+        <h3>Du hörst es erst, wenn es still wird</h3>
+        <p class="book-sub">You Only Hear It When It Falls Silent</p>
+        <div class="book-text">
+          <p>Everything was running. The job, the calendar, the role nobody would think to question. Until the body starts doing things that can no longer be explained. The book is a record of the way through the silence.</p>
+          <p>It comes with 16 songs: one for each of the 13 chapters and three more that belong to the story. I wrote the lyrics myself and produced the songs with Suno. Some things can't be written, only heard.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Published</dt><dd>2026</dd></div>
+          <div><dt>Length</dt><dd>13 chapters, 16 songs</dd></div>
+          <div><dt>Publisher</dt><dd>BoD</dd></div>
+          <div><dt>Language</dt><dd>German</dd></div>
+          <div><dt>ISBN</dt><dd>978-3-6963-7621-5</dd></div>
+        </dl>
+        <div class="actions">
+          <a href={amazonStille} class="btn" target="_blank" rel="noopener">Buy on Amazon</a>
+          <a href={bodStille} class="textlink" target="_blank" rel="noopener">From the publisher</a>
+        </div>
+      </div>
+    </article>
 
-  @supports (animation-timeline: scroll()) {
-    .hero-portrait img {
-      animation: hero-portrait-drift linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 90vh;
-    }
-    @keyframes hero-portrait-drift {
-      from { transform: translateY(-1.5%) scale(1.06); }
-      to   { transform: translateY(5%) scale(1.09); }
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-portrait img {
-      animation: none;
-      transform: scale(1.06);
-    }
-  }
-
-  @media (min-width: 769px) and (max-width: 1023px) {
-    .hero-portrait {
-      width: min(440px, 48vw);
-      opacity: 0.78;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 26%, rgba(0,0,0,0.28) 48%, rgba(0,0,0,0.72) 70%, #000 86%);
-              mask-image: linear-gradient(90deg, transparent 0%, transparent 26%, rgba(0,0,0,0.28) 48%, rgba(0,0,0,0.72) 70%, #000 86%);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .hero { padding: 7rem 1.25rem 3rem; }
-    .hero-portrait {
-      top: 0; bottom: 0; right: 0;
-      width: 100%;
-      opacity: 0.32;
-      -webkit-mask-image: radial-gradient(82% 65% at 75% 25%, #000 0%, transparent 62%);
-              mask-image: radial-gradient(82% 65% at 75% 25%, #000 0%, transparent 62%);
-    }
-    .hero-portrait img {
-      filter: saturate(0.55) contrast(1.05) brightness(0.55) blur(2px);
-    }
-  }
-
-  /* SECTION SHELL */
-  section.block {
-    padding: 7rem 2.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .section-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.32em;
-    color: var(--text-muted);
-    margin-bottom: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .section-label::before {
-    content: '';
-    width: 28px;
-    height: 1px;
-    background: var(--text-dim);
-  }
-  @media (max-width: 768px) {
-    section.block { padding: 4.5rem 1.25rem; }
-    .section-label { margin-bottom: 2rem; }
-  }
-
-  /* BOOKS */
-  .books-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-  }
-  @media (max-width: 880px) {
-    .books-grid { grid-template-columns: 1fr; gap: 3.5rem; }
-    .book-card--stille { order: 1; }
-    .book-card--signal { order: 2; }
-  }
-
-  .book-card {
-    background: var(--bg-card);
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    transition: border-color 0.5s, transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s;
-    position: relative;
-  }
-  .book-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s;
-    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.05), transparent 40%);
-    z-index: 1;
-  }
-  .book-card:hover::before { opacity: 1; }
-  .book-card--signal:hover { border-color: rgba(45, 212, 191, 0.35); box-shadow: 0 25px 60px -20px rgba(45, 212, 191, 0.18); }
-  .book-card--stille:hover { border-color: rgba(232, 169, 72, 0.32); box-shadow: 0 25px 60px -20px rgba(232, 169, 72, 0.18); }
-
-  .cover {
-    width: 100%;
-    aspect-ratio: 1071 / 1700;
-    display: block;
-    overflow: hidden;
-    position: relative;
-    background: #060308;
-    line-height: 0;
-  }
-  .cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
-  }
-  .book-card:hover .cover img { transform: scale(1.03); }
-
-  .release-badge {
-    position: absolute;
-    top: 1.4rem;
-    right: 1.4rem;
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: #0a0a0b;
-    font-family: var(--sans);
-    font-weight: 700;
-    text-transform: uppercase;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    line-height: 1.25;
-    transform: rotate(8deg);
-    z-index: 3;
-    box-shadow: 0 6px 28px rgba(232, 169, 72, 0.5);
-    pointer-events: none;
-    user-select: none;
-  }
-  .badge-pre {
-    font-size: 0.55rem;
-    letter-spacing: 0.14em;
-    opacity: 0.75;
-  }
-  .badge-date {
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
-  }
-
-  .book-info {
-    padding: 1.75rem 1.75rem 2rem;
-    position: relative;
-    z-index: 2;
-  }
-  .book-tag {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    margin-bottom: 1rem;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .book-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-  }
-  .book-tag--signal { color: var(--teal); }
-  .book-tag--signal::before { background: var(--teal); box-shadow: 0 0 12px var(--teal); }
-  .book-tag--stille { color: var(--gold); }
-  .book-tag--stille::before { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
-
-  .book-title {
-    font-family: var(--serif);
-    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-    color: var(--text-heading);
-    margin-bottom: 0.35rem;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.005em;
-  }
-  .book-subtitle {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    margin-bottom: 1.4rem;
-    line-height: 1.4;
-  }
-  .book-desc {
-    font-size: 0.95rem;
-    color: var(--text);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-  .book-meta {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    color: var(--text-dim);
-    margin-bottom: 1.75rem;
-    border-top: 1px solid var(--line);
-    padding-top: 1.25rem;
-  }
-  .book-actions {
-    display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-
-  /* COUNTDOWN */
-  .countdown {
-    display: flex;
-    gap: 1.5rem;
-    margin-bottom: 1.75rem;
-  }
-  .countdown-unit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-  }
-  .countdown-num {
-    font-family: var(--mono);
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--gold);
-    line-height: 1;
-    min-width: 2ch;
-    text-align: center;
-  }
-  .countdown-label {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--text-dim);
-  }
-  .countdown-done {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    margin-bottom: 1.75rem;
-  }
-
-  /* ABOUT */
-  .about {
-    max-width: 800px;
-  }
-  .about-lead {
-    font-family: var(--serif);
-    font-size: clamp(1.4rem, 2.6vw, 1.95rem);
-    color: var(--text-heading);
-    line-height: 1.4;
-    margin-bottom: 2.5rem;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-  }
-  .about-lead em {
-    font-style: italic;
-    color: var(--gold);
-  }
-  .about p {
-    font-size: 1.02rem;
-    color: var(--text);
-    line-height: 1.85;
-    margin-bottom: 1.5rem;
-    max-width: 680px;
-  }
-  .about p strong {
-    color: var(--text-heading);
-    font-weight: 500;
-  }
-
-  /* NEWSLETTER */
-  .newsletter-inner { max-width: 560px; }
-  .newsletter-headline {
-    font-family: var(--serif);
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    color: var(--text-heading);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.75rem;
-  }
-  .newsletter-headline em {
-    font-style: italic;
-    color: var(--gold);
-  }
-  .newsletter-sub {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    margin-bottom: 1.75rem;
-    max-width: 480px;
-  }
-  .newsletter-sub em {
-    font-style: italic;
-    color: var(--text);
-  }
-  .nl-hp {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  .nl-field {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .nl-input {
-    flex: 1;
-    min-width: 180px;
-    background: var(--bg-card);
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    padding: 0.85rem 1.25rem;
-    color: var(--text-heading);
-    font-family: var(--sans);
-    font-size: 0.9rem;
-    outline: none;
-    transition: border-color 0.3s;
-  }
-  .nl-input::placeholder { color: var(--text-dim); }
-  .nl-input:focus { border-color: var(--teal); }
-  .nl-status {
-    margin-top: 0.75rem;
-    font-size: 0.88rem;
-    min-height: 1.4em;
-  }
-  .nl-status--ok { color: var(--teal); }
-  .nl-status--err { color: #f87171; }
-
-  /* CONTACT */
-  .contact {
-    text-align: center;
-    padding-bottom: 7rem;
-  }
-  .contact-headline {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: var(--text-heading);
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-  }
-  .contact-headline em {
-    font-style: italic;
-    color: var(--teal);
-  }
-  .contact-sub {
-    color: var(--text-muted);
-    max-width: 460px;
-    margin: 0 auto 2.5rem;
-    font-size: 1.05rem;
-  }
-  .contact-mail {
-    font-family: var(--serif);
-    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
-    color: var(--text-heading);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 0.35rem;
-    transition: border-color 0.3s, color 0.3s;
-    letter-spacing: -0.005em;
-  }
-  .contact-mail:hover {
-    border-color: var(--teal);
-    color: var(--teal);
-  }
-  .contact-socials {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 2.5rem;
-  }
-
-  /* SOUNDTRACK PRE-LISTEN */
-  .soundtrack-block {
-    position: relative;
-    overflow: hidden;
-  }
-  .soundtrack-block::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(55% 60% at 50% 50%, var(--gold-glow), transparent 70%);
-  }
-  .soundtrack-inner {
-    max-width: 640px;
-    margin: 0 auto;
-    text-align: center;
-    position: relative;
-  }
-  .audio-block {
-    /* container for one player + its meta + note + (optional translation) */
-  }
-  .audio-divider {
-    margin: 3rem auto;
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.9rem;
-    line-height: 1;
-    letter-spacing: 0.6em;
-  }
-  .audio-divider::after {
-    content: '· · ·';
-  }
-  .soundtrack-meta {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.28em;
-    color: var(--text-muted);
-    margin-bottom: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    flex-wrap: wrap;
-  }
-  .soundtrack-chapter { color: var(--gold); }
-  .soundtrack-sep { color: var(--text-dim); }
-  .soundtrack-song {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    color: var(--text-heading);
-    margin-bottom: 2.25rem;
-  }
-
-  /* Foreword translation (collapsible, open by default) */
-  .foreword-translation {
-    margin: 2.5rem auto 0;
-    max-width: 580px;
-    text-align: left;
-    border-top: 1px solid var(--line);
-  }
-  .foreword-translation > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 1.25rem 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    transition: color 0.3s;
-    color: var(--text-muted);
-  }
-  .foreword-translation > summary::-webkit-details-marker { display: none; }
-  .foreword-translation > summary:hover { color: var(--text); }
-  .foreword-translation > summary::before {
-    content: '+';
-    color: var(--gold);
-    font-size: 1.1rem;
-    line-height: 1;
-    transition: transform 0.3s;
-    display: inline-block;
-    width: 1ch;
-    text-align: center;
-  }
-  .foreword-translation[open] > summary::before { content: '−'; }
-  .ft-summary-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.28em;
-  }
-  .foreword-translation-text {
-    font-family: var(--serif);
-    font-size: 1.02rem;
-    line-height: 1.85;
-    color: var(--text);
-    max-width: 58ch;
-    margin: 1.5rem auto 1rem;
-    padding: 0 0.25rem;
-  }
-  .foreword-translation-text p { margin-bottom: 1.25em; }
-  .foreword-translation-text p:last-child { margin-bottom: 0; }
-  .foreword-translation-text em {
-    font-style: italic;
-    color: var(--text-heading);
-  }
-
-  /* Player */
-  .player {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1rem 1.25rem 1rem 1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    max-width: 540px;
-    margin: 0 auto 2.5rem;
-    transition: border-color 0.4s, background 0.4s;
-  }
-  .player.is-playing {
-    border-color: rgba(232, 169, 72, 0.42);
-    background: rgba(232, 169, 72, 0.04);
-  }
-  .player-btn {
-    flex-shrink: 0;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: var(--bg);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s, box-shadow 0.4s;
-    box-shadow: 0 0 0 0 var(--gold-soft);
-    padding: 0;
-  }
-  .player-btn:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 0 10px var(--gold-soft);
-  }
-  .player-btn:active { transform: scale(0.98); }
-  .player-btn:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 4px;
-  }
-  .player-icon {
-    width: 22px;
-    height: 22px;
-    fill: currentColor;
-  }
-  .player-icon--play { margin-left: 3px; }
-  .player-icon--pause { display: none; }
-  .player.is-playing .player-icon--play { display: none; }
-  .player.is-playing .player-icon--pause { display: block; margin-left: 0; }
-  .player-track {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-  .player-progress {
-    height: 4px;
-    border-radius: 999px;
-    background: var(--line-strong);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-  }
-  .player-progress:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-  .player-progress-fill {
-    height: 100%;
-    width: 100%;
-    transform: scaleX(0);
-    transform-origin: left center;
-    background: linear-gradient(90deg, var(--gold), #f5d28e);
-    border-radius: 999px;
-    transition: transform 0.1s linear;
-    will-change: transform;
-  }
-  .player-time {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-  }
-  .soundtrack-note {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    max-width: 480px;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-  .soundtrack-note em { font-style: italic; color: var(--text); }
-
-  @media (max-width: 540px) {
-    .player {
-      flex-direction: column;
-      gap: 1rem;
-      padding: 1.25rem;
-      border-radius: 1.5rem;
-    }
-    .player-btn { width: 64px; height: 64px; }
-    .player-track { width: 100%; }
-  }
-</style>
-
-<!-- HERO -->
-<section class="hero">
-  <p class="hero-eyebrow">Florian Obermeier — Author</p>
-  <h1>Signal<span class="amp"> &amp; </span><span class="stille">Stille</span></h1>
-  <p class="hero-sub">Two books, two poles. One explains a technology that is changing the world. The other searches for <em>what lies beneath</em> — when the noise finally falls silent.</p>
-  <div class="hero-cta">
-    <a href="#buecher" class="btn">Discover books <span class="arrow">→</span></a>
-    <a href="#ueber" class="btn btn--ghost">About me</a>
-  </div>
-  <div class="hero-portrait" aria-hidden="true">
-    <Picture
-      src={portraitImg}
-      formats={['avif', 'webp']}
-      widths={[400, 600, 800, 1100, 1440]}
-      sizes="(max-width: 768px) 100vw, (max-width: 1023px) 48vw, min(720px, 60vw)"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-    />
-    <svg class="hero-portrait-grain" viewBox="0 0 200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <filter id="hp-noise">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-        <feComponentTransfer><feFuncA type="linear" slope="1" intercept="-0.5" /></feComponentTransfer>
-      </filter>
-      <rect width="100%" height="100%" filter="url(#hp-noise)" />
-    </svg>
-  </div>
-</section>
-
-<!-- BOOKS -->
-<section id="buecher" class="block">
-  <p class="section-label reveal">Two Books</p>
-  <div class="books-grid">
-
-    <!-- BOOK 1: Signal -->
-    <article class="book-card book-card--signal reveal" data-tilt>
-      <div class="cover cover--ki">
+    <article class="book">
+      <div class="book-cover">
         <img src="/cover-ki.jpg" alt="Cover: Why AI Is Not Just Hype" width="1200" height="1905" loading="lazy" />
       </div>
-      <div class="book-info">
-        <p class="book-tag book-tag--signal">Signal — Non-Fiction</p>
-        <h2 class="book-title">Why AI Is Not Just Hype</h2>
-        <p class="book-subtitle">and how it is fundamentally changing our everyday lives</p>
-        <p class="book-desc">
-          Not a researcher, not a developer — but someone who knows IT from the inside: over ten years as a team lead and manager in the industry. In late 2022 he opened ChatGPT and realized this wasn't the next trend. In 2024 he went to Silicon Valley to see for himself who's actually building this, and why. The result is 586 pages: what AI can do today, and where it's heading next. For everyone who's tired of the hype — and finally wants to understand what's actually going on.
-        </p>
-        <p class="book-meta">2025 · 586 pages · BoD · ISBN 978-3-6951-7324-2 · Available in German</p>
-        <div class="book-actions">
-          <a href="https://www.amazon.de/Warum-kein-Hype-ist-grundlegend/dp/3695173246" class="btn" target="_blank" rel="noopener">On Amazon <span class="arrow">↗</span></a>
-          <a href="https://buchshop.bod.de/warum-ki-kein-hype-ist-florian-obermeier-9783695173242" class="btn btn--ghost" target="_blank" rel="noopener">BoD ↗</a>
+      <div>
+        <p class="book-kind">Non-fiction</p>
+        <h3>Warum KI kein Hype ist</h3>
+        <p class="book-sub">Why AI Is Not Just Hype, and how it is changing everyday life</p>
+        <div class="book-text">
+          <p>I'm not a researcher and not a developer. But I know IT from the inside: more than ten years as a team lead and manager in the industry. In late 2022 I opened ChatGPT and realized this wasn't the next trend. In 2024 I went to Silicon Valley to see who is actually building this, and why.</p>
+          <p>The result is 586 pages: what AI can do today and where it's heading in the next few years. For anyone who knows the hype and wants to understand what's actually behind it.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Published</dt><dd>2025</dd></div>
+          <div><dt>Length</dt><dd>586 pages</dd></div>
+          <div><dt>Publisher</dt><dd>BoD</dd></div>
+          <div><dt>Language</dt><dd>German</dd></div>
+          <div><dt>ISBN</dt><dd>978-3-6951-7324-2</dd></div>
+        </dl>
+        <div class="actions">
+          <a href={amazonKi} class="btn" target="_blank" rel="noopener">Buy on Amazon</a>
+          <a href={bodKi} class="textlink" target="_blank" rel="noopener">From the publisher</a>
         </div>
       </div>
     </article>
+  </section>
+</div>
 
-    <!-- BOOK 2: Stille -->
-    <article class="book-card book-card--stille reveal" data-tilt>
-      <div class="cover">
-        <img src="/cover-stille.jpg" alt="Cover: You Only Hear It When It Falls Silent" width="1071" height="1700" loading="lazy" />
-        <div class="release-badge" aria-label="New">
-          <span class="badge-date" style="font-size:1.15rem;letter-spacing:0.06em">NEW</span>
-        </div>
-      </div>
-      <div class="book-info">
-        <p class="book-tag book-tag--stille">Stille — Memoir with Soundtrack</p>
-        <h2 class="book-title">You Only Hear It When It Falls Silent</h2>
-        <p class="book-subtitle">A Book with Soundtrack</p>
-        <p class="book-desc">
-          Everything was running. The job, the calendar, the role nobody would think to question. Until the body starts doing things that can no longer be explained. A record of the journey through silence. Plus 16 songs: one for each of the 13 chapters, three more that belong to the story. All written by him and produced with Suno, because some things can't be written, only heard.
-        </p>
-        <p class="book-meta">2026 · 13 Chapters · 16 Songs · BoD · Available in German · ISBN 978-3-6963-7621-5</p>
-        <div class="book-actions">
-          <a href="https://amzn.eu/d/03jpl294" class="btn btn--gold" target="_blank" rel="noopener">On Amazon <span class="arrow">↗</span></a>
-          <a href="https://buchshop.bod.de/du-hoerst-es-erst-wenn-es-still-wird-florian-obermeier-9783696376215" class="btn btn--ghost" target="_blank" rel="noopener">BoD ↗</a>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- SOUNDTRACK PRE-LISTEN -->
-<section id="soundtrack" class="block soundtrack-block">
-  <p class="section-label reveal">Listen in</p>
-  <div class="soundtrack-inner">
-
-    <!-- Foreword -->
-    <div class="audio-block reveal">
-      <div class="soundtrack-meta">
-        <span class="soundtrack-chapter">From the book</span>
-      </div>
-      <h2 class="soundtrack-song">The Foreword</h2>
-
-      <div class="player" data-track-type="foreword" data-track-name="Vorwort" data-label-play="Play" data-label-pause="Pause">
-        <button class="player-btn" aria-label="Play" type="button">
-          <svg class="player-icon player-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="player-icon player-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-        </button>
-        <div class="player-track">
-          <div class="player-progress" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="player-progress-fill"></div>
-          </div>
-          <div class="player-time">
-            <span class="player-time-current">0:00</span>
-            <span class="player-time-total">5:52</span>
-          </div>
-        </div>
-        <audio preload="metadata" src="/vorwort.m4a"></audio>
-      </div>
-
-      <p class="soundtrack-note">Read by the author · audio in German</p>
-
-      <details class="foreword-translation" open>
-        <summary><span class="ft-summary-label">English translation</span></summary>
-        <div class="foreword-translation-text">
-          <p>I almost didn't write this book.</p>
-          <p>For a long time I didn't know whether my story was "enough". Whether what had happened to me was big enough, relevant enough — or whether in the end it was just my own personal chaos, with no real meaning for anyone else.</p>
-          <p>Because if I'm honest: I was never the type you would have pegged as someone who'd eventually fall apart.</p>
-          <p>I had my life under control. Or so I thought. Job, (too) many side projects, responsibility, (too) many appointments. I was the one who gets things done, who organises, who pushes things forward. One of those people you call when something has to happen.</p>
-          <p>And then came the moment when, suddenly, nothing worked anymore.</p>
-          <p>From one day to the next: signed off sick. Three months.<br>With the instruction to, for now, <em>"do nothing"</em>.</p>
-          <p>What sounds almost absurdly simple at first pushed me to my limits pretty quickly. Because I realised that was exactly what I couldn't do anymore. Not work, of course — but also not switch off. Not come to rest. Not simply be, without the feeling that I really should be doing something.</p>
-          <p>My head kept going as before. Only my body, at some point, decided that enough was enough.</p>
-          <p>And that is exactly where this book begins.</p>
-          <p>It is definitely not a self-help guide. It won't explain how to get your life under control, it certainly won't tell you who you are or how you ought to function. I would never presume to do that.</p>
-          <p>What it tries to do is something else:<br>To make visible what often stays invisible.<br>Thoughts, states, and that elusive feeling that something is not right, without being able to put a name to it.</p>
-          <p>But the real reason this book exists goes beyond that.</p>
-          <p>I want it to contribute to us speaking more openly about mental health. More honestly. Without that automatic <em>"all good"</em> just because it's the easiest answer — even though so often it isn't. Because the reality is that many people are struggling — quietly, invisibly, alone. And far too often they believe they're the only ones.</p>
-          <p>If this book can achieve anything, perhaps it's to make it a little easier to say exactly that. That you dare to say: <em>"I'm not doing well right now"</em> without being ashamed of it. And that you might also become more attuned to the moments when someone else is not doing well — and then be there, when you have the strength for it.</p>
-          <p>Because we all need this.<br>To swap roles now and then.<br>To carry. To be carried.</p>
-          <p>I don't believe you always have to be strong. But I do believe you shouldn't stay alone with it. And I'm convinced that asking for help is often one of the strongest steps you can take.</p>
-          <p>In my own ideal world, every person would have someone they speak with regularly about themselves. Not only when everything falls apart, but as a matter of course. A therapist, a sparring partner, a space where you can be honest without having to explain or justify yourself. Something just as normal as a conversation with a good friend — only with more structure, and a different kind of depth.</p>
-          <p>Another part of this book is something that matters to me personally, and that probably doesn't often exist in this form:<br>A soundtrack.</p>
-          <p>Music has always been the more direct path for me. I was a DJ for years, but when it came to what really moved me, it was never the blunt beat. It was the mood music creates — often a guitar, a lyric, a voice. At some point music became the place where things have room that can't be grasped any other way. Most people probably know the feeling. That moment when a song hits something you don't have words for yourself.</p>
-          <p>There is a song for every chapter. Not as a gimmick, but as an extension of what is hard to convey through words alone. Some things can be explained — others have to be felt. And that's where music begins.</p>
-          <p>Most of them are sparse, quiet, narrative, sometimes with more weight underneath than you would expect on first listen.</p>
-          <p>The lyrics are all mine, and some of them are very direct. The only problem: I can't sing. So I looked for a way to make these texts audible anyway.</p>
-          <p>With the help of "Suno", I produced the songs. They are AI-generated, that's true. But everything in them comes from me: the thoughts, the emotions, the stories. Perhaps that's exactly why they are more honest than I could have sung them myself.</p>
-          <p>Inside the chapters you'll find direct entry points to the songs — via links or QR codes. Beyond that, there's a playlist with further pieces that didn't get a fixed place in the book, but still belong. You can read this book, you can listen to it — or weave both together.</p>
-          <p>In the end this book is not a finished picture, and not a closed story. It is more of a space where things are said that often stay unspoken.</p>
-          <p>And maybe that is its real purpose:<br>Not to explain to you what's wrong with you.<br>But, here and there, to give you the feeling that you are not alone in it.</p>
-          <p>And if exactly that happens — even for just a brief moment — then this book has fulfilled its purpose.</p>
-        </div>
-      </details>
+<section id="soundtrack" class="listen">
+  <div class="wrap listen-grid">
+    <div class="listen-intro">
+      <h2>Listen in</h2>
+      <p>The foreword, read by me in German. And “Still Functioning”, the song for the first chapter.</p>
+      <p><a href="#stille" class="textlink">About the book</a></p>
     </div>
-
-    <div class="audio-divider reveal" aria-hidden="true"></div>
-
-    <!-- Chapter 1 — Soundtrack -->
-    <div class="audio-block reveal">
-      <div class="soundtrack-meta">
-        <span class="soundtrack-chapter">Chapter 1</span>
-        <span class="soundtrack-sep" aria-hidden="true">·</span>
-        <span class="soundtrack-chapter-title">Everything's Running</span>
-      </div>
-      <h2 class="soundtrack-song">Still Functioning</h2>
-
-      <div class="player" data-track-type="soundtrack" data-track-name="Still Functioning" data-track-chapter="1" data-label-play="Play" data-label-pause="Pause">
-        <button class="player-btn" aria-label="Play" type="button">
-          <svg class="player-icon player-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="player-icon player-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-        </button>
-        <div class="player-track">
-          <div class="player-progress" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="player-progress-fill"></div>
-          </div>
-          <div class="player-time">
-            <span class="player-time-current">0:00</span>
-            <span class="player-time-total">--:--</span>
-          </div>
+    <div>
+      <div class="track">
+        <div class="track-head">
+          <h3 class="track-title">Foreword</h3>
+          <p class="track-from">Read by the author, in German</p>
         </div>
-        <audio preload="metadata" src="/Flogge-Still%20Functioning.mp3"></audio>
+        <div class="player" data-track-type="foreword" data-track-name="Vorwort" data-label-play="Play" data-label-pause="Pause">
+          <button class="player-btn" aria-label="Play" type="button">
+            <svg class="player-icon player-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="player-icon player-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="player-track">
+            <div class="player-progress" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="player-progress-fill"></div>
+            </div>
+            <div class="player-time">
+              <span class="player-time-current">0:00</span>
+              <span class="player-time-total">5:52</span>
+            </div>
+          </div>
+          <audio preload="metadata" src="/vorwort.m4a"></audio>
+        </div>
+        <details class="foreword-translation">
+          <summary>Read the English translation</summary>
+          <div class="foreword-translation-text">
+            <p>I almost didn't write this book.</p>
+            <p>For a long time I didn't know whether my story was "enough". Whether what had happened to me was big enough, relevant enough — or whether in the end it was just my own personal chaos, with no real meaning for anyone else.</p>
+            <p>Because if I'm honest: I was never the type you would have pegged as someone who'd eventually fall apart.</p>
+            <p>I had my life under control. Or so I thought. Job, (too) many side projects, responsibility, (too) many appointments. I was the one who gets things done, who organises, who pushes things forward. One of those people you call when something has to happen.</p>
+            <p>And then came the moment when, suddenly, nothing worked anymore.</p>
+            <p>From one day to the next: signed off sick. Three months.<br>With the instruction to, for now, <em>"do nothing"</em>.</p>
+            <p>What sounds almost absurdly simple at first pushed me to my limits pretty quickly. Because I realised that was exactly what I couldn't do anymore. Not work, of course — but also not switch off. Not come to rest. Not simply be, without the feeling that I really should be doing something.</p>
+            <p>My head kept going as before. Only my body, at some point, decided that enough was enough.</p>
+            <p>And that is exactly where this book begins.</p>
+            <p>It is definitely not a self-help guide. It won't explain how to get your life under control, it certainly won't tell you who you are or how you ought to function. I would never presume to do that.</p>
+            <p>What it tries to do is something else:<br>To make visible what often stays invisible.<br>Thoughts, states, and that elusive feeling that something is not right, without being able to put a name to it.</p>
+            <p>But the real reason this book exists goes beyond that.</p>
+            <p>I want it to contribute to us speaking more openly about mental health. More honestly. Without that automatic <em>"all good"</em> just because it's the easiest answer — even though so often it isn't. Because the reality is that many people are struggling — quietly, invisibly, alone. And far too often they believe they're the only ones.</p>
+            <p>If this book can achieve anything, perhaps it's to make it a little easier to say exactly that. That you dare to say: <em>"I'm not doing well right now"</em> without being ashamed of it. And that you might also become more attuned to the moments when someone else is not doing well — and then be there, when you have the strength for it.</p>
+            <p>Because we all need this.<br>To swap roles now and then.<br>To carry. To be carried.</p>
+            <p>I don't believe you always have to be strong. But I do believe you shouldn't stay alone with it. And I'm convinced that asking for help is often one of the strongest steps you can take.</p>
+            <p>In my own ideal world, every person would have someone they speak with regularly about themselves. Not only when everything falls apart, but as a matter of course. A therapist, a sparring partner, a space where you can be honest without having to explain or justify yourself. Something just as normal as a conversation with a good friend — only with more structure, and a different kind of depth.</p>
+            <p>Another part of this book is something that matters to me personally, and that probably doesn't often exist in this form:<br>A soundtrack.</p>
+            <p>Music has always been the more direct path for me. I was a DJ for years, but when it came to what really moved me, it was never the blunt beat. It was the mood music creates — often a guitar, a lyric, a voice. At some point music became the place where things have room that can't be grasped any other way. Most people probably know the feeling. That moment when a song hits something you don't have words for yourself.</p>
+            <p>There is a song for every chapter. Not as a gimmick, but as an extension of what is hard to convey through words alone. Some things can be explained — others have to be felt. And that's where music begins.</p>
+            <p>Most of them are sparse, quiet, narrative, sometimes with more weight underneath than you would expect on first listen.</p>
+            <p>The lyrics are all mine, and some of them are very direct. The only problem: I can't sing. So I looked for a way to make these texts audible anyway.</p>
+            <p>With the help of "Suno", I produced the songs. They are AI-generated, that's true. But everything in them comes from me: the thoughts, the emotions, the stories. Perhaps that's exactly why they are more honest than I could have sung them myself.</p>
+            <p>Inside the chapters you'll find direct entry points to the songs — via links or QR codes. Beyond that, there's a playlist with further pieces that didn't get a fixed place in the book, but still belong. You can read this book, you can listen to it — or weave both together.</p>
+            <p>In the end this book is not a finished picture, and not a closed story. It is more of a space where things are said that often stay unspoken.</p>
+            <p>And maybe that is its real purpose:<br>Not to explain to you what's wrong with you.<br>But, here and there, to give you the feeling that you are not alone in it.</p>
+            <p>And if exactly that happens — even for just a brief moment — then this book has fulfilled its purpose.</p>
+          </div>
+        </details>
       </div>
 
-      <p class="soundtrack-note">
-        One song of sixteen. The full album is now available — together with the book. Composed with Suno.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<!-- NOW AVAILABLE -->
-<section id="erinnerung" class="block">
-  <p class="section-label reveal">Now Available</p>
-  <div class="newsletter-inner">
-    <h2 class="newsletter-headline reveal">The book is <em>here</em>.</h2>
-    <p class="newsletter-sub reveal"><em>You Only Hear It When It Falls Silent</em> — 13 chapters, 16 songs. Now available on Amazon and at the BoD bookshop.</p>
-    <div class="book-actions reveal">
-      <a href="https://amzn.eu/d/03jpl294" class="btn btn--gold" target="_blank" rel="noopener">On Amazon <span class="arrow">↗</span></a>
-      <a href="https://buchshop.bod.de/du-hoerst-es-erst-wenn-es-still-wird-florian-obermeier-9783696376215" class="btn btn--ghost" target="_blank" rel="noopener">BoD ↗</a>
+      <div class="track">
+        <div class="track-head">
+          <h3 class="track-title">Still Functioning</h3>
+          <p class="track-from">Chapter 1, Everything’s Running</p>
+        </div>
+        <div class="player" data-track-type="soundtrack" data-track-name="Still Functioning" data-track-chapter="1" data-label-play="Play" data-label-pause="Pause">
+          <button class="player-btn" aria-label="Play" type="button">
+            <svg class="player-icon player-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="player-icon player-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="player-track">
+            <div class="player-progress" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="player-progress-fill"></div>
+            </div>
+            <div class="player-time">
+              <span class="player-time-current">0:00</span>
+              <span class="player-time-total">--:--</span>
+            </div>
+          </div>
+          <audio preload="metadata" src="/Flogge-Still%20Functioning.mp3"></audio>
+        </div>
+        <p class="track-note">One of 16 songs. The full album comes with the book.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="ueber" class="block">
-  <p class="section-label reveal">About</p>
-  <div class="about">
-    <p class="about-lead reveal">
-      I live in the Bavarian Forest. Where the map is green, where hills calm the gaze and dead zones often decide on phone calls faster than you do. A good place to <em>think</em>.
-    </p>
-    <p class="reveal">
-      For a long time, that wasn't my world. IT and Sales by day, side projects on top, on the road almost every weekend. Events, concerts. Always loud, always busy. I was the one people called when something had to run, and I usually said the next yes before I'd thought about it. For a while it felt like achievement. Until my body disagreed.
-    </p>
-    <p class="reveal">
-      These days I live more deliberately. I listen more often before I answer. To myself too, which is actually the harder of the two.
-    </p>
-    <p class="reveal">
-      What I keep thinking about doesn't fit neatly into one discipline. AI hasn't let me go in years. But just as much, the question of why so many people keep functioning until their body decides for them. I was one of them.
-    </p>
-    <p class="reveal">
-      I don't believe you always have to be strong. But I do believe you shouldn't stay alone with it.
-    </p>
-  </div>
-</section>
+<div class="wrap">
+  <section id="ueber" class="section">
+    <header class="section-head">
+      <h2>About</h2>
+    </header>
+    <div class="about">
+      <div class="about-aside">
+        <dl>
+          <div><dt>Lives</dt><dd>in the Bavarian Forest</dd></div>
+          <div><dt>Background</dt><dd>IT and sales, more than ten years</dd></div>
+          <div><dt>Writes about</dt><dd>AI, and why people keep functioning until they can't</dd></div>
+        </dl>
+      </div>
+      <div class="about-text">
+        <p class="lead">I live in the Bavarian Forest. Where the map is green, where hills calm the gaze and dead zones often decide on phone calls faster than you do. A good place to think.</p>
+        <p>For a long time, that wasn't my world. IT and sales by day, side projects on top, on the road almost every weekend. Events, concerts. Always loud, always busy. I was the one people called when something had to run, and I usually said the next yes before I'd thought about it. For a while it felt like achievement. Until my body disagreed.</p>
+        <p>These days I live more deliberately. I listen more often before I answer. To myself too, which is actually the harder of the two.</p>
+        <p>What I keep thinking about doesn't fit neatly into one discipline. AI hasn't let me go in years. But just as much, the question of why so many people keep functioning until their body decides for them. I was one of them.</p>
+        <p>I don't believe you always have to be strong. But I do believe you shouldn't stay alone with it.</p>
+      </div>
+    </div>
+  </section>
 
-<!-- CONTACT -->
-<section id="kontakt" class="block contact">
-  <h2 class="contact-headline reveal">Say <em>Hello</em>.</h2>
-  <p class="contact-sub reveal">Readings, interviews, collaborations — or just a few lines.</p>
-  <a href="mailto:kontakt@florian-obermeier.com" class="contact-mail reveal">kontakt@florian-obermeier.com</a>
-  <div class="contact-socials reveal">
-    <a href="https://www.linkedin.com/in/florian-obermeier/" class="btn btn--ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a href="https://www.instagram.com/flrn.oh" class="btn btn--ghost" target="_blank" rel="noopener">Instagram ↗</a>
-  </div>
-</section>
+  <section id="kontakt" class="section">
+    <header class="section-head">
+      <h2>Contact</h2>
+    </header>
+    <div class="contact">
+      <p>Readings, interviews, collaborations. Or just a few lines.</p>
+      <div>
+        <a href="mailto:kontakt@florian-obermeier.com" class="contact-mail">kontakt@florian-obermeier.com</a>
+        <div class="actions">
+          <a href="https://www.instagram.com/flrn.oh" class="textlink" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/florian-obermeier/" class="textlink" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
-<script is:inline>
-  // Shimmer + lift on book cards
-  const cards = document.querySelectorAll('[data-tilt]');
-  cards.forEach(card => {
-    card.addEventListener('mouseenter', () => {
-      card.style.transform = 'translateY(-4px)';
-    });
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      card.style.setProperty('--mx', (x * 100) + '%');
-      card.style.setProperty('--my', (y * 100) + '%');
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-
-  // Audio players (foreword + soundtrack) — generic, supports multiple players
-  (function() {
-    var players = document.querySelectorAll('.player');
-    if (!players.length) return;
-
-    function fmt(sec) {
-      if (!isFinite(sec)) return '--:--';
-      var m = Math.floor(sec / 60);
-      var s = Math.floor(sec % 60);
-      return m + ':' + (s < 10 ? '0' + s : s);
-    }
-
-    players.forEach(function(player) {
-      var audio = player.querySelector('audio');
-      var btn = player.querySelector('.player-btn');
-      var progress = player.querySelector('.player-progress');
-      var fill = player.querySelector('.player-progress-fill');
-      var timeCurrent = player.querySelector('.player-time-current');
-      var timeTotal = player.querySelector('.player-time-total');
-      if (!audio || !btn || !progress) return;
-
-      var labelPlay = player.getAttribute('data-label-play') || 'Play';
-      var labelPause = player.getAttribute('data-label-pause') || 'Pause';
-      var trackType = player.getAttribute('data-track-type') || 'audio';
-      var trackName = player.getAttribute('data-track-name') || '';
-      var trackChapter = player.getAttribute('data-track-chapter');
-      var trackData = { name: trackName };
-      if (trackChapter) trackData.chapter = parseInt(trackChapter, 10);
-      var playTracked = false;
-
-      function vaTrack(suffix) {
-        if (typeof window.va === 'function') {
-          try { window.va('event', { name: trackType + '_' + suffix, data: trackData }); } catch (e) {}
-        }
-      }
-      function seekFromEvent(e) {
-        if (!audio.duration) return;
-        var rect = progress.getBoundingClientRect();
-        var pct = (e.clientX - rect.left) / rect.width;
-        pct = pct < 0 ? 0 : pct > 1 ? 1 : pct;
-        audio.currentTime = pct * audio.duration;
-      }
-
-      btn.addEventListener('click', function() {
-        if (audio.paused) { audio.play(); } else { audio.pause(); }
-      });
-      audio.addEventListener('play', function() {
-        // Pause any other player that's currently playing
-        players.forEach(function(other) {
-          if (other !== player) {
-            var otherAudio = other.querySelector('audio');
-            if (otherAudio && !otherAudio.paused) otherAudio.pause();
-          }
-        });
-        player.classList.add('is-playing');
-        btn.setAttribute('aria-label', labelPause);
-        if (!playTracked) {
-          playTracked = true;
-          vaTrack('play');
-        }
-      });
-      audio.addEventListener('pause', function() {
-        player.classList.remove('is-playing');
-        btn.setAttribute('aria-label', labelPlay);
-      });
-      audio.addEventListener('ended', function() {
-        player.classList.remove('is-playing');
-        btn.setAttribute('aria-label', labelPlay);
-        if (fill) fill.style.transform = 'scaleX(0)';
-        if (timeCurrent) timeCurrent.textContent = '0:00';
-        progress.setAttribute('aria-valuenow', '0');
-        vaTrack('complete');
-      });
-      audio.addEventListener('loadedmetadata', function() {
-        if (timeTotal) timeTotal.textContent = fmt(audio.duration);
-      });
-      audio.addEventListener('timeupdate', function() {
-        if (!audio.duration) return;
-        var pct = audio.currentTime / audio.duration * 100;
-        if (fill) fill.style.transform = 'scaleX(' + (pct / 100) + ')';
-        if (timeCurrent) timeCurrent.textContent = fmt(audio.currentTime);
-        progress.setAttribute('aria-valuenow', String(Math.round(pct)));
-      });
-      progress.addEventListener('click', seekFromEvent);
-      progress.addEventListener('keydown', function(e) {
-        if (!audio.duration) return;
-        if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
-        if (e.key === 'ArrowLeft')  { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
-        if (e.key === ' ' || e.key === 'Enter') {
-          if (audio.paused) { audio.play(); } else { audio.pause(); }
-          e.preventDefault();
-        }
-      });
-    });
-  })();
+<script>
+  import '../../scripts/players.js';
 </script>
 
 </BaseLayout>

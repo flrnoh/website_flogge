@@ -2,14 +2,10 @@
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 
-import '@fontsource/inter/300.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/playfair-display/400.css';
-import '@fontsource/playfair-display/400-italic.css';
-import '@fontsource/playfair-display/500.css';
-import '@fontsource/playfair-display/700.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
 
 interface Props {
   title: string;
@@ -23,7 +19,7 @@ interface Props {
 
 const {
   title,
-  description = 'Florian Obermeier — Autor. Zwei Bücher, zwei Pole. Das eine erklärt eine Technologie, die die Welt verändert. Das andere sucht nach dem, was darunter liegt.',
+  description = 'Florian Obermeier, Autor aus dem Bayerischen Wald. Ein Sachbuch über künstliche Intelligenz und ein Memoir mit eigenem Soundtrack.',
   pageType = 'home',
   lang = 'de',
   alternateUrl,
@@ -40,7 +36,6 @@ const t = lang === 'en'
       navBooks: 'Books',
       navAbout: 'About',
       navContact: 'Contact',
-      footerTagline: 'Two books, two poles. Signal and Stille.',
       footerImpressum: 'Imprint',
       footerDatenschutz: 'Privacy',
     }
@@ -48,7 +43,6 @@ const t = lang === 'en'
       navBooks: 'Bücher',
       navAbout: 'Über',
       navContact: 'Kontakt',
-      footerTagline: 'Zwei Bücher, zwei Pole. Signal und Stille.',
       footerImpressum: 'Impressum',
       footerDatenschutz: 'Datenschutz',
     };
@@ -104,394 +98,191 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --teal: #2dd4bf;
-      --teal-soft: rgba(45, 212, 191, 0.18);
-      --teal-glow: rgba(45, 212, 191, 0.08);
-      --gold: #e8a948;
-      --gold-soft: rgba(232, 169, 72, 0.16);
-      --gold-glow: rgba(232, 169, 72, 0.06);
-      --bg: #0a0a0b;
-      --bg-elev: #111114;
-      --bg-card: #131318;
-      --line: rgba(255, 255, 255, 0.06);
-      --line-strong: rgba(255, 255, 255, 0.12);
-      --text: #d4d4d8;
-      --text-muted: #71717a;
-      --text-dim: #52525b;
-      --text-heading: #fafafa;
-      --serif: 'Playfair Display', serif;
-      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      /* Paper and ink. One accent, used sparingly: links on hover,
+         the "neu" note, the play button. Nothing glows. */
+      --paper: #f3efe7;
+      --paper-deep: #e9e3d7;
+      --ink: #1d1b18;
+      --ink-soft: #34312b;
+      --muted: #736c60;
+      --rule: #d8d0c1;
+      --rule-strong: #b9af9c;
+      --accent: #a63a22;
+
+      --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+      --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
       --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+      /* Older names, still used by the offer and legal pages. */
+      --teal: var(--accent);
+      --gold: var(--accent);
+      --teal-soft: rgba(166, 58, 34, 0.1);
+      --gold-soft: rgba(166, 58, 34, 0.1);
+      --teal-glow: transparent;
+      --gold-glow: transparent;
+      --bg: var(--paper);
+      --bg-elev: var(--paper-deep);
+      --bg-card: var(--paper-deep);
+      --line: var(--rule);
+      --line-strong: var(--rule-strong);
+      --text: var(--ink-soft);
+      --text-muted: var(--muted);
+      --text-dim: #8f8778;
+      --text-heading: var(--ink);
     }
 
     html {
-      /* scroll-behavior: smooth is enabled via JS after page load.
-         Reason: deep-links like /#soundtrack would otherwise smooth-scroll
-         through the 340vh book-flip animation, firing its scroll handler
-         many times mid-flight and visibly juddering. Initial hash-scroll
-         stays instant; subsequent in-page nav clicks become smooth. */
-      scroll-padding-top: 96px; /* keep anchor targets clear of fixed nav */
-      background: var(--bg);
+      background: var(--paper);
+      scroll-padding-top: 1.5rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
     }
 
     body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      font-family: var(--serif);
+      font-size: 1.1875rem;
+      line-height: 1.55;
+      background: var(--paper);
+      color: var(--ink-soft);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+      font-variant-numeric: oldstyle-nums proportional-nums;
       min-height: 100vh;
     }
 
-    /* Film grain overlay — adds tactile mood */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.035;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/></svg>");
-    }
-
-    /* Ambient gradient orbs in the background */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(800px 600px at 15% 20%, var(--teal-glow), transparent 60%),
-        radial-gradient(700px 500px at 85% 80%, var(--gold-glow), transparent 60%);
-    }
-
-    main, nav, footer { position: relative; z-index: 2; }
-
     a { color: inherit; }
+    em { font-style: italic; }
+    ::selection { background: var(--ink); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    ::selection { background: var(--teal); color: var(--bg); }
+    /* Kept as a no-op so markup that still carries the class stays visible. */
+    .reveal { opacity: 1; }
 
-    /* Reading progress */
-    .progress {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: transparent;
-      z-index: 200;
-      pointer-events: none;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 100%;
-      transform: scaleX(0);
-      transform-origin: left center;
-      background: linear-gradient(90deg, var(--teal), var(--gold));
-      transition: transform 80ms linear;
-      will-change: transform;
+    .wrap {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0 2rem;
     }
 
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
+    /* Header */
+    .site-head {
+      border-bottom: 1px solid var(--ink);
+    }
+    .site-head .wrap {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 2.5rem;
-      z-index: 100;
-      background: rgba(10, 10, 11, 0.65);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s;
+      align-items: baseline;
+      gap: 1rem 2rem;
+      flex-wrap: wrap;
+      padding-top: 1.4rem;
+      padding-bottom: 0.9rem;
     }
-    nav.is-scrolled {
-      border-bottom-color: var(--line);
-      padding-top: 1rem;
-      padding-bottom: 1rem;
-    }
-    .nav-name {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      color: var(--text-heading);
-      text-decoration: none;
-      letter-spacing: 0.01em;
+    .site-name {
+      font-size: 1.3rem;
       font-weight: 500;
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 2.25rem;
-    }
-    .nav-links a {
-      color: var(--text-muted);
+      color: var(--ink);
       text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      transition: color 0.3s;
-      position: relative;
+      letter-spacing: -0.005em;
     }
-    .nav-links a:hover { color: var(--text-heading); }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: -6px;
-      height: 1px;
-      background: var(--teal);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
-    }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    .lang-switch {
+    .site-nav {
       display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      border-left: 1px solid var(--line-strong);
-      padding-left: 1.5rem;
+      align-items: baseline;
+      gap: 1.6rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
     }
-    .lang-btn {
-      color: var(--text-muted);
+    .site-nav a {
+      color: var(--ink-soft);
       text-decoration: none;
-      transition: color 0.3s;
     }
-    .lang-btn:hover { color: var(--text-heading); }
-    .lang-btn--active {
-      color: var(--text-heading);
+    .site-nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+      text-decoration-thickness: 1px;
+    }
+    .lang {
+      color: var(--muted);
+    }
+    .lang a { color: var(--muted); }
+    .lang [aria-current] {
+      color: var(--ink);
+      text-decoration: none;
       pointer-events: none;
     }
-    .lang-sep { color: var(--text-dim); }
 
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.25rem; }
-      .nav-right { gap: 1rem; }
-      .nav-links { gap: 1.1rem; }
-      .nav-links a { font-size: 0.7rem; letter-spacing: 0.12em; }
-      .lang-switch { padding-left: 1rem; }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 1.25rem; }
+      .site-head .wrap { padding-top: 1.1rem; }
+      .site-nav { gap: 1.1rem; font-size: 0.85rem; width: 100%; }
+      .lang { margin-left: auto; }
     }
-
-    /* On narrow phones the row ran past the viewport: the name wrapped to two
-       lines and the EN button was clipped off the right edge. Name + three
-       section links + language switch simply do not fit at 375px, so the
-       section links step aside — this is a one-pager, they scroll into view
-       anyway and the footer still lists them. Name and language stay. */
-    @media (max-width: 460px) {
-      nav { padding: 0.85rem 1rem; gap: 0.75rem; }
-      .nav-name { font-size: 0.95rem; white-space: nowrap; }
-      .nav-links { display: none; }
-      .lang-switch { border-left: 0; padding-left: 0; }
-    }
-
 
     /* Footer */
-    footer {
-      padding: 5rem 2.5rem 3rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      border-top: 1px solid var(--line);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: flex-start;
-    }
-    .footer-mark {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      color: var(--text-heading);
-      margin-bottom: 0.4rem;
-    }
-    .footer-tagline {
+    .site-foot {
+      margin-top: 6rem;
+      border-top: 1px solid var(--ink);
+      font-family: var(--sans);
       font-size: 0.85rem;
-      color: var(--text-muted);
-      max-width: 360px;
+      color: var(--muted);
     }
-    .footer-contact {
+    .site-foot .wrap {
       display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-    }
-    .footer-contact a {
-      color: var(--text);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    .footer-contact a:hover { color: var(--teal); }
-    .footer-meta {
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
       flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      padding-top: 1.25rem;
+      padding-bottom: 2.5rem;
     }
-    .footer-legal {
+    .site-foot ul {
       list-style: none;
       display: flex;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
     }
-    .footer-legal a {
-      color: var(--text-muted);
+    .site-foot a {
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      transition: color 0.3s;
     }
-    .footer-legal a:hover { color: var(--text-heading); }
-    .footer-copy {
-      color: var(--text-dim);
-      font-size: 0.75rem;
-      letter-spacing: 0.02em;
-    }
-
-    @media (max-width: 720px) {
-      footer { padding: 4rem 1.25rem 2rem; }
-      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .footer-meta { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    }
-
-    /* Reveal on scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.9s cubic-bezier(.2,.8,.2,1), transform 0.9s cubic-bezier(.2,.8,.2,1);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      html { scroll-behavior: auto; }
-      body::before { display: none; }
-    }
+    .site-foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
   </style>
 </head>
 <body>
 
-<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
-
-<nav id="nav">
-  <a href={homeUrl} class="nav-name">Florian Obermeier</a>
-  <div class="nav-right">
-    <ul class="nav-links">
-      {pageType === 'home' ? (
-        <>
-          <li><a href="#buecher">{t.navBooks}</a></li>
-          <li><a href="#ueber">{t.navAbout}</a></li>
-          <li><a href="#kontakt">{t.navContact}</a></li>
-        </>
-      ) : (
-        <>
-          <li><a href={`${homeUrl}#buecher`}>{t.navBooks}</a></li>
-          <li><a href={`${homeUrl}#ueber`}>{t.navAbout}</a></li>
-          <li><a href={`${homeUrl}#kontakt`}>{t.navContact}</a></li>
-        </>
-      )}
-    </ul>
-    <div class="lang-switch" aria-label="Language">
-      <a href={deUrl} class:list={['lang-btn', { 'lang-btn--active': lang === 'de' }]}>DE</a>
-      <span class="lang-sep" aria-hidden="true">/</span>
-      <a href={enUrl} class:list={['lang-btn', { 'lang-btn--active': lang === 'en' }]}>EN</a>
-    </div>
+<header class="site-head">
+  <div class="wrap">
+    <a href={homeUrl} class="site-name">Florian Obermeier</a>
+    <nav class="site-nav" aria-label={lang === 'en' ? 'Main' : 'Hauptnavigation'}>
+      <a href={`${navPrefix}#buecher`}>{t.navBooks}</a>
+      <a href={`${navPrefix}#ueber`}>{t.navAbout}</a>
+      <a href={`${navPrefix}#kontakt`}>{t.navContact}</a>
+      <span class="lang">
+        <a href={deUrl} lang="de" aria-current={lang === 'de' ? 'page' : undefined}>de</a>
+        {' / '}
+        <a href={enUrl} lang="en" aria-current={lang === 'en' ? 'page' : undefined}>en</a>
+      </span>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main>
   <slot />
 </main>
 
-<footer>
-  <div class="footer-grid">
-    <div>
-      <p class="footer-mark">Florian Obermeier</p>
-      <p class="footer-tagline">{t.footerTagline}</p>
-    </div>
-    <div class="footer-contact">
-      <a href="mailto:kontakt@florian-obermeier.com">kontakt@florian-obermeier.com</a>
-      <a href="https://www.linkedin.com/in/florian-obermeier/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://www.instagram.com/flrn.oh" target="_blank" rel="noopener">Instagram ↗</a>
-    </div>
-  </div>
-  <div class="footer-meta">
-    <p class="footer-copy">© {year} Florian Obermeier</p>
-    <ul class="footer-legal">
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© {year} Florian Obermeier, Bayerischer Wald</p>
+    <ul>
+      <li><a href="mailto:kontakt@florian-obermeier.com">kontakt@florian-obermeier.com</a></li>
+      <li><a href="https://www.instagram.com/flrn.oh" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/florian-obermeier/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="/impressum">{t.footerImpressum}</a></li>
       <li><a href="/datenschutz">{t.footerDatenschutz}</a></li>
     </ul>
   </div>
 </footer>
-
-<script is:inline>
-  // Reading progress
-  const fill = document.getElementById('progressFill');
-  const nav = document.getElementById('nav');
-  function updateProgress() {
-    const doc = document.documentElement;
-    const total = doc.scrollHeight - window.innerHeight;
-    const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
-    if (fill) fill.style.transform = 'scaleX(' + (pct / 100) + ')';
-    if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 16);
-  }
-  document.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
-  // If page loaded with a hash pointing at a section, reveal that
-  // section's contents immediately so deep-links (e.g. Insta story
-  // sharing #soundtrack) don't show empty space before observer fires.
-  if (location.hash && location.hash.length > 1) {
-    try {
-      const hashTarget = document.querySelector(location.hash);
-      if (hashTarget) {
-        hashTarget.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
-        if (hashTarget.classList && hashTarget.classList.contains('reveal')) {
-          hashTarget.classList.add('is-visible');
-        }
-      }
-    } catch (e) { /* invalid selector — ignore */ }
-  }
-
-  // Enable smooth scroll only after initial load + first paint. This way
-  // the browser's automatic hash-scroll on load is instant (no judder
-  // through scroll-driven animations), but subsequent in-page nav clicks
-  // (#buecher, #ueber, #kontakt) animate smoothly.
-  window.addEventListener('load', () => {
-    requestAnimationFrame(() => {
-      document.documentElement.style.scrollBehavior = 'smooth';
-    });
-  });
-
-  // Reveal observer
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 
 <Analytics />
 <SpeedInsights />

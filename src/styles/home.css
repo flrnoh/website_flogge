@@ -12,16 +12,16 @@
   font-weight: 500;
   line-height: 1;
   padding: 1rem 1.4rem;
-  background: var(--signal);
+  background: var(--on-night);
   color: var(--on-signal);
   text-decoration: none;
-  border: 1px solid var(--signal);
+  border: 1px solid var(--on-night);
   border-radius: 999px;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
-.btn:hover { background: var(--night); color: var(--signal); }
+.btn:hover { background: var(--mark); border-color: var(--mark); color: var(--night); }
 .btn--ink { background: var(--night); border-color: var(--night); color: var(--paper); }
-.btn--ink:hover { background: var(--signal); border-color: var(--signal); color: var(--night); }
+.btn--ink:hover { background: var(--mark); border-color: var(--mark); color: var(--night); }
 .btn--line { background: transparent; color: var(--on-night); border-color: var(--night-dim); }
 .btn--line:hover { background: transparent; border-color: var(--on-night); color: var(--on-night); }
 
@@ -56,7 +56,7 @@
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--signal);
+  background: var(--mark);
   flex: none;
 }
 
@@ -72,7 +72,7 @@
   background: var(--night);
   color: var(--on-night);
 }
-.night ::selection { background: var(--signal); color: var(--night); }
+.night ::selection { background: var(--mark); color: var(--night); }
 
 /* ── Hero ──────────────────────────────────────── */
 .hero {
@@ -127,7 +127,7 @@
 }
 .hero .actions { margin-top: 2rem; }
 .hero-line {
-  color: var(--signal);
+  color: var(--mark);
   margin-top: 3.5rem;
 }
 
@@ -202,7 +202,7 @@
   position: absolute;
   top: 1.2rem;
   right: -1.6rem;
-  background: var(--signal);
+  background: var(--mark);
   color: var(--on-signal);
   font-family: var(--display);
   font-weight: 800;
@@ -261,7 +261,7 @@
   color: var(--on-night-strong);
 }
 .listen-intro p { margin-top: 1.4rem; max-width: 22em; color: var(--on-night); }
-.listen-intro .textlink:hover { color: var(--signal); }
+.listen-intro .textlink:hover { color: var(--mark); }
 .listen-line { color: var(--night-dim); margin-top: 2.5rem; max-width: 22rem; }
 
 .track {
@@ -278,7 +278,7 @@
   font-size: 3rem;
   line-height: 0.9;
   letter-spacing: -0.04em;
-  color: var(--signal);
+  color: var(--on-night-muted);
   font-variant-numeric: lining-nums;
 }
 .track-title {
@@ -309,14 +309,14 @@
   height: 3.4rem;
   border-radius: 50%;
   border: 0;
-  background: var(--signal);
+  background: var(--on-night);
   color: var(--on-signal);
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: transform 0.15s;
 }
-.player-btn:hover { transform: scale(1.06); }
+.player-btn:hover { transform: scale(1.06); background: var(--mark); }
 .player-icon { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .player-icon--pause { display: none; }
 .player.is-playing .player-icon--play { display: none; }
@@ -340,7 +340,7 @@
   position: relative;
   height: 3px;
   width: 100%;
-  background: var(--signal);
+  background: var(--mark);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -376,7 +376,7 @@
 
 /* ── Quote ─────────────────────────────────────── */
 .quote {
-  background: var(--signal);
+  background: var(--paper-deep);
   color: var(--on-signal);
   padding: 6rem 0 5.5rem;
 }
@@ -396,28 +396,19 @@
   font-weight: 500;
 }
 
-/* ── About ─────────────────────────────────────── */
+/* ── About + road ────────────────────────────── */
 .about { padding: 6.5rem 0 7rem; }
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 4rem;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 5rem;
 }
 .about h2 {
   font-size: clamp(3rem, 7vw, 5.5rem);
   color: var(--ink);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.2rem;
 }
-.about-facts {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  border-top: 2px solid var(--ink);
-  max-width: 20rem;
-}
-.about-facts div { padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
-.about-facts dt { color: var(--muted); font-size: 0.85rem; }
-.about-facts dd { color: var(--ink); font-weight: 500; }
-.about-text { max-width: 34em; }
+.about-text { max-width: 32em; }
 .about-text p + p { margin-top: 1em; }
 .about-text .lead {
   font-family: var(--display);
@@ -428,6 +419,87 @@
   color: var(--ink);
   margin-bottom: 1.6rem;
 }
+
+/* The road: a winding fine line down the side, stops sitting on it.
+   Most stops are plain dots; the pause and the semicolon get their sign. */
+.road { position: relative; padding-top: 0.6rem; }
+.road .kicker { color: var(--muted); margin-bottom: 2rem; }
+.road-line {
+  position: absolute;
+  left: 0;
+  top: 4.2rem;
+  bottom: 1rem;
+  width: 2.5rem;
+  height: calc(100% - 5.2rem);
+  color: var(--rule-strong);
+}
+.road ol { list-style: none; position: relative; }
+.stop {
+  position: relative;
+  padding: 0 0 2.4rem 4.25rem;
+}
+.stop:last-child { padding-bottom: 0; }
+.stop-mark {
+  position: absolute;
+  left: 1.25rem;
+  top: 0.15rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  min-width: 1rem;
+  height: 2.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.25rem 0;
+}
+.stop--dot .stop-mark::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.stop--pause .stop-mark i {
+  display: block;
+  width: 0.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.stop--semi .stop-mark {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1;
+  padding: 0 0.2rem;
+}
+.stop--sun .stop-mark::before {
+  content: '';
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--ink);
+}
+.stop-when {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.stop h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0.1rem 0 0.4rem;
+}
+.stop p:last-child { max-width: 30em; }
+.stop--pause h3, .stop--semi h3 { color: var(--accent); }
 
 /* ── Contact ───────────────────────────────────── */
 .contact { padding: 6.5rem 0 5rem; }
@@ -447,15 +519,15 @@
   font-weight: 600;
   font-size: clamp(1.4rem, 3.6vw, 2.6rem);
   letter-spacing: -0.02em;
-  color: var(--signal);
+  color: var(--on-night-strong); text-decoration-color: var(--mark);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
   word-break: break-word;
 }
-.contact-mail:hover { color: var(--on-night-strong); }
+.contact-mail:hover { color: var(--mark); }
 .contact .actions { margin-top: 2rem; }
-.contact-line { color: var(--signal); margin-top: 4.5rem; }
+.contact-line { color: var(--mark); margin-top: 3.5rem; }
 
 /* ── Small screens ─────────────────────────────── */
 @media (max-width: 860px) {
@@ -470,6 +542,7 @@
   .stats div { display: flex; align-items: baseline; gap: 1rem; }
   .stats span { margin-top: 0; }
   .book-pair, .listen-grid, .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .stop { padding-left: 3.75rem; }
   .book-cover { width: 62%; max-width: 17rem; }
   .books, .listen, .about { padding: 4.5rem 0 5rem; }
   .books-head { margin-bottom: 2.5rem; }

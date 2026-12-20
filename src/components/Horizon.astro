@@ -1,0 +1,42 @@
+---
+// End of the page: the line has gone quiet and a sun comes up over it.
+// Drawn as fine line work, the same weight as the signal line.
+interface Props { class?: string; }
+const { class: className } = Astro.props;
+
+const cx = 110, cy = 112, r = 34;
+const rays = Array.from({ length: 13 }, (_, i) => {
+  const a = Math.PI + (Math.PI * (i + 1)) / 14;
+  const inner = r + 10;
+  const outer = r + (i % 2 ? 30 : 46);
+  return [cx + Math.cos(a) * inner, cy + Math.sin(a) * inner, cx + Math.cos(a) * outer, cy + Math.sin(a) * outer].map(n => n.toFixed(1));
+});
+---
+<div class:list={['horizon', className]} aria-hidden="true">
+  <svg viewBox="0 0 220 114" focusable="false">
+    <path d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`} fill="none" stroke="currentColor" stroke-width="2" />
+    {rays.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />)}
+    <path d="M 176 22 q 5 -5 10 0 q 5 -5 10 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M 196 8 q 4 -4 8 0 q 4 -4 8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+  </svg>
+</div>
+
+<style>
+  .horizon {
+    position: relative;
+    height: 7rem;
+    border-bottom: 2px solid currentColor;
+  }
+  .horizon svg {
+    position: absolute;
+    right: 14%;
+    bottom: -2px;
+    width: 13.75rem;
+    height: auto;
+    overflow: visible;
+  }
+  @media (max-width: 560px) {
+    .horizon { height: 5.5rem; }
+    .horizon svg { right: 6%; width: 10rem; }
+  }
+</style>

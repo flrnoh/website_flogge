@@ -4,6 +4,7 @@
 import { Picture } from 'astro:assets';
 import portraitImg from '../assets/florian-portrait.jpg';
 import SignalLine from './SignalLine.astro';
+import Horizon from './Horizon.astro';
 import forewordEn from '../content/foreword-en.html?raw';
 import '../styles/home.css';
 
@@ -66,14 +67,16 @@ const de = {
   quote: 'Ich glaube nicht, dass man immer stark sein muss. Aber daran, dass man nicht allein damit bleiben sollte.',
   quoteFrom: 'Aus dem Vorwort',
   aboutH2: 'Über mich.',
-  aboutFacts: [
-    ['Wohnt', 'Bayerischer Wald, mit Funklöchern'],
-    ['Kommt aus', 'IT, Teamleitung, Sales'],
-    ['Früher auch', 'DJ, Veranstaltungen, Konzerte'],
-  ],
   aboutLead: 'Ich lebe im Bayerischen Wald. Dort, wo Funklöcher oft schneller über Telefonate entscheiden als man selbst. Ein guter Ort zum Nachdenken.',
+  roadTitle: 'Der Weg bis hierher',
+  road: [
+    { mark: 'dot', when: 'Lange', title: 'IT und Sales', text: 'Über zehn Jahre in der Branche, als Teamleiter und Manager. Ich war der, den man anruft, wenn was laufen muss.' },
+    { mark: 'dot', when: 'Nebenher', title: 'Bühne', text: 'DJ, Veranstaltungen, Konzerte. Beinahe jedes Wochenende unterwegs. Immer laut, immer Trubel, und das nächste Ja meistens gesagt, bevor ich es überlegt hatte.' },
+    { mark: 'pause', when: 'Dann', title: 'Pause', text: 'Von einem Tag auf den anderen krankgeschrieben. Drei Monate, mit der Anweisung, erst einmal nichts zu tun. Genau das konnte ich nicht mehr.' },
+    { mark: 'semi', when: 'Danach', title: 'Weiter', text: 'Aufgeschrieben, was passiert ist. Und Songs dazu getextet, weil manches sich nur hören lässt.' },
+    { mark: 'sun', when: 'Heute', title: 'Zwei Bücher', text: '2025 das Sachbuch über KI, 2026 das Memoir mit Soundtrack. Und ein Leben, das bewusster ist als vorher.' },
+  ],
   about: [
-    'Lange war das nicht meine Welt. Job in IT und Sales, Projekte nebenher, beinahe jedes Wochenende unterwegs. Veranstaltungen, Konzerte. Immer laut, immer Trubel. Ich war der, den man anruft, wenn was laufen muss, und habe das nächste Ja meistens gesagt, bevor ich es überlegt hatte. Eine Weile hat sich das wie Leistung angefühlt. Bis mein Körper anderer Meinung war.',
     'Heute lebe ich bewusster. Ich höre öfter zu, bevor ich antworte. Auch mir selbst, was eigentlich das schwierigere von beidem ist.',
     'Was mich beschäftigt, lässt sich schlecht in eine Disziplin stecken. KI lässt mich seit Jahren nicht mehr los. Aber genauso die Frage, warum so viele Leute funktionieren, bis ihr Körper für sie entscheidet. Ich war einer davon.',
   ],
@@ -127,14 +130,16 @@ const en: typeof de = {
   quote: 'I don\'t believe you always have to be strong. But I do believe you shouldn\'t stay alone with it.',
   quoteFrom: 'From the foreword',
   aboutH2: 'About.',
-  aboutFacts: [
-    ['Lives', 'Bavarian Forest, with dead zones'],
-    ['Background', 'IT, team lead, sales'],
-    ['Also once', 'DJ, events, concerts'],
-  ],
   aboutLead: 'I live in the Bavarian Forest. Where dead zones often decide on phone calls faster than you do. A good place to think.',
+  roadTitle: 'The road so far',
+  road: [
+    { mark: 'dot', when: 'For years', title: 'IT and sales', text: 'More than ten years in the industry, as a team lead and manager. I was the one people called when something had to run.' },
+    { mark: 'dot', when: 'On the side', title: 'Stage', text: 'DJ, events, concerts. On the road almost every weekend. Always loud, always busy, and usually saying the next yes before I\'d thought about it.' },
+    { mark: 'pause', when: 'Then', title: 'Pause', text: 'Signed off sick from one day to the next. Three months, with the instruction to do nothing for now. That was exactly what I couldn\'t do anymore.' },
+    { mark: 'semi', when: 'After', title: 'On', text: 'I wrote down what happened. And wrote songs for it, because some things can only be heard.' },
+    { mark: 'sun', when: 'Today', title: 'Two books', text: 'The non-fiction book on AI in 2025, the memoir with soundtrack in 2026. And a life lived more deliberately than before.' },
+  ],
   about: [
-    'For a long time, that wasn\'t my world. IT and sales by day, side projects on top, on the road almost every weekend. Events, concerts. Always loud, always busy. I was the one people called when something had to run, and I usually said the next yes before I\'d thought about it. For a while it felt like achievement. Until my body disagreed.',
     'These days I live more deliberately. I listen more often before I answer. To myself too, which is actually the harder of the two.',
     'What I keep thinking about doesn\'t fit neatly into one discipline. AI hasn\'t let me go in years. But just as much, the question of why so many people keep functioning until their body decides for them. I was one of them.',
   ],
@@ -166,7 +171,7 @@ const ext = { target: '_blank', rel: 'noopener' };
       <a href="#buecher" class="btn">{t.ctaBooks}</a>
       <a href="#soundtrack" class="btn btn--line">▸ {t.ctaListen}</a>
     </div>
-    <SignalLine class="hero-line" height={56} />
+    <SignalLine class="hero-line" height={56} pause={0.44} quietAt={0.5} />
   </div>
   <div class="wrap hero-stats">
     <div class="stats">
@@ -289,15 +294,30 @@ const ext = { target: '_blank', rel: 'noopener' };
 
 <section id="ueber" class="about">
   <div class="wrap about-grid">
-    <div>
-      <h2 class="display">{t.aboutH2}</h2>
-      <dl class="about-facts">
-        {t.aboutFacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
-    </div>
     <div class="about-text">
+      <h2 class="display">{t.aboutH2}</h2>
       <p class="lead">{t.aboutLead}</p>
       {t.about.map(p => <p>{p}</p>)}
+    </div>
+    <div class="road">
+      <p class="kicker">{t.roadTitle}</p>
+      <svg class="road-line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M20 0 C 36 80, 4 160, 20 240 S 36 400, 20 480 S 4 640, 20 720 S 36 880, 20 1000" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        <path d="M20 0 C 36 80, 4 160, 20 240 S 36 400, 20 480 S 4 640, 20 720 S 36 880, 20 1000" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" vector-effect="non-scaling-stroke" transform="translate(9 0)" opacity="0.5" />
+      </svg>
+      <ol>
+        {t.road.map(r => (
+          <li class={`stop stop--${r.mark}`}>
+            <span class="stop-mark" aria-hidden="true">
+              {r.mark === 'pause' && <><i></i><i></i></>}
+              {r.mark === 'semi' && ';'}
+            </span>
+            <p class="stop-when">{r.when}</p>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 </section>
@@ -311,7 +331,7 @@ const ext = { target: '_blank', rel: 'noopener' };
       <a href={links.instagram} class="btn btn--line" {...ext}>Instagram ↗</a>
       <a href={links.linkedin} class="btn btn--line" {...ext}>LinkedIn ↗</a>
     </div>
-    <SignalLine class="contact-line" reverse quietAt={0.7} height={48} />
+    <Horizon class="contact-line" />
   </div>
 </section>
 

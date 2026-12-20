@@ -101,22 +101,25 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
     :root {
       /* Paper and ink. One accent, used sparingly: links on hover,
          the "neu" note, the play button. Nothing glows. */
-      --paper: #f3efe7;
-      --paper-deep: #e9e3d7;
-      --ink: #1d1b18;
-      --ink-soft: #34312b;
-      --muted: #736c60;
-      --rule: #d8d0c1;
-      --rule-strong: #b9af9c;
-      --accent: #d9481c;
-      --signal: #ff5b29;
-      --night: #141210;
-      --night-2: #1e1b18;
-      --on-night: #efe9de;
-      --on-night-muted: #a59d8f;
+      --paper: #eeede4;
+      --paper-deep: #e3e3d6;
+      --ink: #13201a;
+      --ink-soft: #2c3630;
+      --muted: #6a7268;
+      --rule: #d3d3c4;
+      --rule-strong: #b3b5a2;
+      --accent: #9a6a12;
+      --signal: #e0a93f;
+      /* Loud on purpose, and only for the signature marks: signal line,
+         pause sign, sun. Everything else stays calm. */
+      --mark: #ffc23d;
+      --night: #10201a;
+      --night-2: #172a22;
+      --on-night: #e9ecdf;
+      --on-night-muted: #9fab9f;
       --on-night-strong: #ffffff;
-      --night-line: #2e2a26;
-      --night-dim: #5d574e;
+      --night-line: #22362d;
+      --night-dim: #4f6358;
       --on-signal: var(--night);
 
       --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
@@ -127,8 +130,8 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
       /* Older names, still used by the offer and legal pages. */
       --teal: var(--accent);
       --gold: var(--accent);
-      --teal-soft: rgba(166, 58, 34, 0.1);
-      --gold-soft: rgba(166, 58, 34, 0.1);
+      --teal-soft: rgba(154, 106, 18, 0.12);
+      --gold-soft: rgba(154, 106, 18, 0.12);
       --teal-glow: transparent;
       --gold-glow: transparent;
       --bg: var(--paper);
@@ -138,7 +141,7 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
       --line-strong: var(--rule-strong);
       --text: var(--ink-soft);
       --text-muted: var(--muted);
-      --text-dim: #8f8778;
+      --text-dim: #868c80;
       --text-heading: var(--ink);
     }
 

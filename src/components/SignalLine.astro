@@ -1,26 +1,37 @@
 ---
 // The site's signature: a line that starts as a busy signal and settles into
-// a flat line. Signal on one side, Stille on the other. The shape is computed
-// once at build time from fixed numbers, so it is the same on every visit.
+// a flat line. Signal on one side, Stille on the other. With `pause`, the
+// line breaks at that point and a pause sign (‖) sits in the gap: the moment
+// everything stopped. The shape is computed at build time from fixed numbers,
+// so it is the same on every visit.
 interface Props {
   class?: string;
   /** Where the noise has died down completely, 0..1 of the width. */
   quietAt?: number;
   /** Mirror it, so the flat part comes first. */
   reverse?: boolean;
+  /** Break the line here (0..1) and put a pause sign in the gap. */
+  pause?: number;
   height?: number;
 }
-const { class: className, quietAt = 0.62, reverse = false, height = 64 } = Astro.props;
+const { class: className, quietAt = 0.62, reverse = false, pause, height = 64 } = Astro.props;
 
 const W = 1200;
 const H = 100;
 const steps = 300;
-const pts: string[] = [];
+const gap = 0.035; // half-width of the break around the pause sign
+
+const segments: string[][] = [[]];
 for (let i = 0; i <= steps; i++) {
   const t = i / steps;
+  if (pause !== undefined && Math.abs(t - pause) < gap) {
+    if (segments[segments.length - 1].length) segments.push([]);
+    continue;
+  }
   const x = t * W;
-  // Loud at the start, then a long fade, then nothing.
-  const env = t < 0.18 ? 1 : t > quietAt ? 0 : Math.pow(1 - (t - 0.18) / (quietAt - 0.18), 1.6);
+  // Loud at the start, then a long fade, then nothing. A pause cuts it short.
+  const end = pause !== undefined ? Math.min(quietAt, pause + gap) : quietAt;
+  const env = pause !== undefined && t > pause ? 0 : t < 0.18 ? 1 : t > end ? 0 : Math.pow(1 - (t - 0.18) / (end - 0.18), 1.4);
   // A few sines at unrelated frequencies plus a fixed pseudo-random kick,
   // so it reads like a recording rather than a clean wave.
   const n =
@@ -29,20 +40,36 @@ for (let i = 0; i <= steps; i++) {
     Math.sin(i * 0.23 + 0.4) * 0.25 +
     (Math.sin(i * 12.9898) * 43758.5453 % 1) * 0.35;
   const y = H / 2 - env * n * (H / 2 - 4);
-  pts.push(`${(reverse ? W - x : x).toFixed(1)},${y.toFixed(1)}`);
+  segments[segments.length - 1].push(`${(reverse ? W - x : x).toFixed(1)},${y.toFixed(1)}`);
 }
+const pausePos = pause !== undefined ? (reverse ? 1 - pause : pause) * 100 : null;
 ---
-<svg
-  class:list={['signal-line', className]}
-  viewBox={`0 0 ${W} ${H}`}
-  preserveAspectRatio="none"
-  height={height}
-  aria-hidden="true"
-  focusable="false"
->
-  <polyline points={pts.join(' ')} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
-</svg>
+<div class:list={['signal', className]} style={`height:${height}px`} aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" focusable="false">
+    {segments.filter(s => s.length).map(s => (
+      <polyline points={s.join(' ')} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+    ))}
+  </svg>
+  {pausePos !== null && <span class="signal-pause" style={`left:${pausePos}%`}><i></i><i></i></span>}
+</div>
 
 <style>
-  .signal-line { display: block; width: 100%; overflow: visible; }
+  .signal { position: relative; width: 100%; }
+  .signal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .signal-pause {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 0.3em;
+    height: 62%;
+    min-height: 1.6rem;
+  }
+  .signal-pause i {
+    display: block;
+    width: 0.5rem;
+    height: 100%;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+  }
 </style>

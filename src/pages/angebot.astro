@@ -1,5 +1,5 @@
 ---
-// Band-backend offer page (German). English twin: /offer.
+// Offer page for bands (backend plus modules) (German). English twin: /offer.
 // Deliberately not linked from the main nav — this is a page to hand out
 // directly (Fiverr portfolio link, outreach mails), not part of the author
 // site's story. noindex keeps it out of the author-site search footprint
@@ -9,12 +9,13 @@ import AngebotContent from '../components/AngebotContent.astro';
 ---
 
 <BaseLayout
-  title="Band-Backend zum Festpreis — Florian Obermeier"
-  description="Gig-Pipeline, Kalender, Setlists, Kasse und Kontakte für eure Band — in einem Wochenende eingerichtet, 500 € Festpreis, kein Abo."
+  title="Bandbereich und Website für Bands und Vereine, Florian Obermeier"
+  description="Termine, Auftritte, Geld und Kontakte eurer Band an einem Ort, für alle sichtbar. Grundpaket 500 € Festpreis, dazu auf Wunsch Website, Shop und Buchhaltung. Kein Abo."
   pageType="page"
   lang="de"
   alternateUrl="/offer"
   noindex={true}
+  flushFooter
 >
   <AngebotContent lang="de" />
 </BaseLayout>

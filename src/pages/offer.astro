@@ -1,17 +1,18 @@
 ---
-// Band-backend offer page (English). German twin: /angebot.
+// Offer page for bands (backend plus modules) (English). German twin: /angebot.
 // See angebot.astro for why this is unlinked and noindexed.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AngebotContent from '../components/AngebotContent.astro';
 ---
 
 <BaseLayout
-  title="Band Backend, Fixed Price — Florian Obermeier"
-  description="Booking pipeline, calendar, setlists, cash book and contacts for your band — set up in one weekend, €500 fixed price, no subscription."
+  title="Band Area and Website for Bands and Associations, Florian Obermeier"
+  description="Your band’s dates, gigs, money and contacts in one place, visible to all. Base package €500 fixed, plus website, shop and bookkeeping if you want them. No subscription."
   pageType="page"
   lang="en"
   alternateUrl="/angebot"
   noindex={true}
+  flushFooter
 >
   <AngebotContent lang="en" />
 </BaseLayout>

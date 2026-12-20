@@ -16,6 +16,8 @@ interface Props {
   alternateUrl?: string;
   /** Keep the page out of search results while leaving it reachable by URL. */
   noindex?: boolean;
+  /** Page ends in a dark block: let the footer sit right under it. */
+  flushFooter?: boolean;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   lang = 'de',
   alternateUrl,
   noindex = false,
+  flushFooter = pageType === 'home',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://florian-obermeier.com').toString();
@@ -290,7 +293,7 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
   <slot />
 </main>
 
-<footer class:list={['site-foot', { 'site-foot--flush': pageType === 'home' }]}>
+<footer class:list={['site-foot', { 'site-foot--flush': flushFooter }]}>
   <div class="wrap">
     <p>© {year} Florian Obermeier, Bayerischer Wald</p>
     <ul>

@@ -114,6 +114,10 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
       --night-2: #1e1b18;
       --on-night: #efe9de;
       --on-night-muted: #a59d8f;
+      --on-night-strong: #ffffff;
+      --night-line: #2e2a26;
+      --night-dim: #5d574e;
+      --on-signal: var(--night);
 
       --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
       --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
@@ -177,7 +181,7 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
     .site-head {
       background: var(--night);
       color: var(--on-night);
-      border-bottom: 1px solid #2c2824;
+      border-bottom: 1px solid var(--night-line);
     }
     .site-head .wrap {
       display: flex;
@@ -234,7 +238,7 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
     .site-foot {
       margin-top: 6rem;
       background: var(--night);
-      border-top: 1px solid #2c2824;
+      border-top: 1px solid var(--night-line);
       font-family: var(--sans);
       font-size: 0.85rem;
       color: var(--on-night-muted);

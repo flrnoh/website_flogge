@@ -1,0 +1,320 @@
+---
+// Homepage markup for / and /en/. Copy lives here keyed by language, so the
+// two pages cannot drift apart structurally. German and English ship together.
+import { Picture } from 'astro:assets';
+import portraitImg from '../assets/florian-portrait.jpg';
+import SignalLine from './SignalLine.astro';
+import forewordEn from '../content/foreword-en.html?raw';
+import '../styles/home.css';
+
+interface Props { lang?: 'de' | 'en'; }
+const { lang = 'de' } = Astro.props;
+
+const mail = 'kontakt@florian-obermeier.com';
+const links = {
+  amazonStille: 'https://amzn.eu/d/03jpl294',
+  bodStille: 'https://buchshop.bod.de/du-hoerst-es-erst-wenn-es-still-wird-florian-obermeier-9783696376215',
+  amazonKi: 'https://www.amazon.de/Warum-kein-Hype-ist-grundlegend/dp/3695173246',
+  bodKi: 'https://buchshop.bod.de/warum-ki-kein-hype-ist-florian-obermeier-9783695173242',
+  instagram: 'https://www.instagram.com/flrn.oh',
+  linkedin: 'https://www.linkedin.com/in/florian-obermeier/',
+};
+
+const de = {
+  kicker: 'Autor aus dem Bayerischen Wald',
+  h1a: 'Erst Signal.',
+  h1b: 'Dann Stille.',
+  lede: 'Ich schreibe über künstliche Intelligenz. Und darüber, was passiert, wenn man nicht mehr funktioniert. Zwei Bücher bisher, eins davon mit 16 eigenen Songs.',
+  ctaBooks: 'Zu den Büchern',
+  ctaListen: 'Vorwort anhören',
+  stats: [
+    ['586', 'Seiten über KI'],
+    ['16', 'Songs zum Memoir, selbst getextet'],
+    ['10+', 'Jahre IT und Sales vorher'],
+  ],
+  booksH2: 'Zwei Bücher.',
+  booksIntro: 'Eins erklärt eine Technologie, die gerade alles umbaut. Das andere erzählt, was bei mir umgebaut wurde, als nichts mehr ging.',
+  sticker: 'NEU',
+  stille: {
+    kind: 'Memoir mit Soundtrack, 2026',
+    title: 'Du hörst es erst, wenn es still wird',
+    sub: 'Ein Buch mit Soundtrack',
+    text: [
+      'Alles lief. Der Job, der Kalender, die Rolle, in der niemand auf die Idee käme zu fragen. Bis der Körper anfängt, Dinge zu tun, die sich nicht mehr erklären lassen.',
+      'Dazu gibt es 16 Songs: einen für jedes der 13 Kapitel und drei weitere. Die Texte sind von mir, produziert mit Suno. Manches lässt sich nicht schreiben, nur hören.',
+    ],
+    facts: ['13 Kapitel', '16 Songs', 'BoD', 'ISBN 978-3-6963-7621-5'],
+  },
+  ki: {
+    kind: 'Sachbuch, 2025',
+    title: 'Warum KI kein Hype ist',
+    sub: 'und wie sie unseren Alltag grundlegend verändert',
+    text: [
+      'Ich bin kein Forscher und kein Entwickler. Aber ich kenne die IT von innen. Ende 2022 habe ich ChatGPT geöffnet und gemerkt, dass das nicht der nächste Trend ist. 2024 war ich im Silicon Valley und habe mir angeschaut, wer das baut und warum.',
+      'Daraus sind 586 Seiten geworden: was KI heute kann und wohin das führt. Für alle, die den Hype kennen und wissen wollen, was dahintersteckt.',
+    ],
+    facts: ['586 Seiten', 'BoD', 'ISBN 978-3-6951-7324-2'],
+  },
+  buy: 'Bei Amazon kaufen',
+  publisher: 'Direkt beim Verlag',
+  listenH2: 'Hör rein.',
+  listenIntro: 'Das Vorwort, von mir selbst gelesen. Und „Still Functioning“, der Song zum ersten Kapitel.',
+  toBook: 'Zum Buch',
+  play: 'Abspielen',
+  t1: { title: 'Vorwort', from: 'Gelesen vom Autor' },
+  t2: { title: 'Still Functioning', from: 'Kapitel 1, Alles läuft', note: 'Einer von 16 Songs. Das ganze Album gibt es zusammen mit dem Buch.' },
+  quote: 'Ich glaube nicht, dass man immer stark sein muss. Aber daran, dass man nicht allein damit bleiben sollte.',
+  quoteFrom: 'Aus dem Vorwort',
+  aboutH2: 'Über mich.',
+  aboutFacts: [
+    ['Wohnt', 'Bayerischer Wald, mit Funklöchern'],
+    ['Kommt aus', 'IT, Teamleitung, Sales'],
+    ['Früher auch', 'DJ, Veranstaltungen, Konzerte'],
+  ],
+  aboutLead: 'Ich lebe im Bayerischen Wald. Dort, wo Funklöcher oft schneller über Telefonate entscheiden als man selbst. Ein guter Ort zum Nachdenken.',
+  about: [
+    'Lange war das nicht meine Welt. Job in IT und Sales, Projekte nebenher, beinahe jedes Wochenende unterwegs. Veranstaltungen, Konzerte. Immer laut, immer Trubel. Ich war der, den man anruft, wenn was laufen muss, und habe das nächste Ja meistens gesagt, bevor ich es überlegt hatte. Eine Weile hat sich das wie Leistung angefühlt. Bis mein Körper anderer Meinung war.',
+    'Heute lebe ich bewusster. Ich höre öfter zu, bevor ich antworte. Auch mir selbst, was eigentlich das schwierigere von beidem ist.',
+    'Was mich beschäftigt, lässt sich schlecht in eine Disziplin stecken. KI lässt mich seit Jahren nicht mehr los. Aber genauso die Frage, warum so viele Leute funktionieren, bis ihr Körper für sie entscheidet. Ich war einer davon.',
+  ],
+  contactH2: 'Schreib mir.',
+  contactText: 'Lesungen, Interviews, Kooperationen. Oder einfach ein paar Zeilen.',
+};
+
+const en: typeof de = {
+  kicker: 'Author from the Bavarian Forest',
+  h1a: 'First signal.',
+  h1b: 'Then silence.',
+  lede: 'I write about artificial intelligence. And about what happens when you stop functioning. Two books so far, both in German, one of them with 16 songs of its own.',
+  ctaBooks: 'See the books',
+  ctaListen: 'Listen to the foreword',
+  stats: [
+    ['586', 'pages about AI'],
+    ['16', 'songs for the memoir, lyrics by me'],
+    ['10+', 'years in IT and sales before'],
+  ],
+  booksH2: 'Two books.',
+  booksIntro: 'One explains a technology that is rebuilding everything. The other tells what got rebuilt in me when nothing worked anymore. Both are in German.',
+  sticker: 'NEW',
+  stille: {
+    kind: 'Memoir with soundtrack, 2026',
+    title: 'Du hörst es erst, wenn es still wird',
+    sub: 'You Only Hear It When It Falls Silent',
+    text: [
+      'Everything was running. The job, the calendar, the role nobody would think to question. Until the body starts doing things that can no longer be explained.',
+      'It comes with 16 songs: one for each of the 13 chapters and three more. I wrote the lyrics and produced them with Suno. Some things can\'t be written, only heard.',
+    ],
+    facts: ['13 chapters', '16 songs', 'BoD', 'German', 'ISBN 978-3-6963-7621-5'],
+  },
+  ki: {
+    kind: 'Non-fiction, 2025',
+    title: 'Warum KI kein Hype ist',
+    sub: 'Why AI Is Not Just Hype, and how it is changing everyday life',
+    text: [
+      'I\'m not a researcher and not a developer. But I know IT from the inside. In late 2022 I opened ChatGPT and realized this wasn\'t the next trend. In 2024 I went to Silicon Valley to see who is building this, and why.',
+      'The result is 586 pages: what AI can do today and where it\'s heading. For anyone who knows the hype and wants to know what\'s behind it.',
+    ],
+    facts: ['586 pages', 'BoD', 'German', 'ISBN 978-3-6951-7324-2'],
+  },
+  buy: 'Buy on Amazon',
+  publisher: 'From the publisher',
+  listenH2: 'Listen in.',
+  listenIntro: 'The foreword, read by me in German. And “Still Functioning”, the song for the first chapter.',
+  toBook: 'About the book',
+  play: 'Play',
+  t1: { title: 'Foreword', from: 'Read by the author, in German' },
+  t2: { title: 'Still Functioning', from: 'Chapter 1, Everything’s Running', note: 'One of 16 songs. The full album comes with the book.' },
+  quote: 'I don\'t believe you always have to be strong. But I do believe you shouldn\'t stay alone with it.',
+  quoteFrom: 'From the foreword',
+  aboutH2: 'About.',
+  aboutFacts: [
+    ['Lives', 'Bavarian Forest, with dead zones'],
+    ['Background', 'IT, team lead, sales'],
+    ['Also once', 'DJ, events, concerts'],
+  ],
+  aboutLead: 'I live in the Bavarian Forest. Where dead zones often decide on phone calls faster than you do. A good place to think.',
+  about: [
+    'For a long time, that wasn\'t my world. IT and sales by day, side projects on top, on the road almost every weekend. Events, concerts. Always loud, always busy. I was the one people called when something had to run, and I usually said the next yes before I\'d thought about it. For a while it felt like achievement. Until my body disagreed.',
+    'These days I live more deliberately. I listen more often before I answer. To myself too, which is actually the harder of the two.',
+    'What I keep thinking about doesn\'t fit neatly into one discipline. AI hasn\'t let me go in years. But just as much, the question of why so many people keep functioning until their body decides for them. I was one of them.',
+  ],
+  contactH2: 'Write to me.',
+  contactText: 'Readings, interviews, collaborations. Or just a few lines.',
+};
+
+const t = lang === 'en' ? en : de;
+const ext = { target: '_blank', rel: 'noopener' };
+---
+
+<section class="hero night">
+  <div class="hero-photo">
+    <Picture
+      src={portraitImg}
+      formats={['avif', 'webp']}
+      widths={[600, 900, 1067]}
+      sizes="(max-width: 860px) 100vw, 58vw"
+      alt="Florian Obermeier"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="wrap hero-inner">
+    <p class="kicker">{t.kicker}</p>
+    <h1 class="display"><span>{t.h1a}</span><span class="quiet">{t.h1b}</span></h1>
+    <p class="hero-lede">{t.lede}</p>
+    <div class="actions">
+      <a href="#buecher" class="btn">{t.ctaBooks}</a>
+      <a href="#soundtrack" class="btn btn--line">▸ {t.ctaListen}</a>
+    </div>
+    <SignalLine class="hero-line" height={56} />
+  </div>
+  <div class="wrap hero-stats">
+    <div class="stats">
+      {t.stats.map(([n, l]) => <div><strong>{n}</strong><span>{l}</span></div>)}
+    </div>
+  </div>
+</section>
+
+<section id="buecher" class="books">
+  <div class="wrap">
+    <div class="books-head">
+      <h2 class="display">{t.booksH2}</h2>
+      <p>{t.booksIntro}</p>
+    </div>
+
+    <div class="book-pair">
+      <span id="stille-kaufen" hidden></span>
+      <span id="erinnerung" hidden></span>
+      <article class="book" id="stille">
+        <div class="book-cover">
+          <img src="/cover-stille.jpg" alt={`Cover: ${t.stille.title}`} width="1071" height="1700" loading="lazy" />
+          <span class="sticker">{t.sticker}</span>
+        </div>
+        <p class="kicker">{t.stille.kind}</p>
+        <h3>{t.stille.title}</h3>
+        <p class="book-sub">{t.stille.sub}</p>
+        <div class="book-text">{t.stille.text.map(p => <p>{p}</p>)}</div>
+        <p class="facts">{t.stille.facts.map(f => <span>{f}</span>)}</p>
+        <div class="actions">
+          <a href={links.amazonStille} class="btn btn--ink" {...ext}>{t.buy} ↗</a>
+          <a href={links.bodStille} class="textlink" {...ext}>{t.publisher}</a>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="book-cover">
+          <img src="/cover-ki.jpg" alt={`Cover: ${t.ki.title}`} width="1200" height="1905" loading="lazy" />
+        </div>
+        <p class="kicker">{t.ki.kind}</p>
+        <h3>{t.ki.title}</h3>
+        <p class="book-sub">{t.ki.sub}</p>
+        <div class="book-text">{t.ki.text.map(p => <p>{p}</p>)}</div>
+        <p class="facts">{t.ki.facts.map(f => <span>{f}</span>)}</p>
+        <div class="actions">
+          <a href={links.amazonKi} class="btn btn--ink" {...ext}>{t.buy} ↗</a>
+          <a href={links.bodKi} class="textlink" {...ext}>{t.publisher}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="soundtrack" class="listen night">
+  <div class="wrap listen-grid">
+    <div class="listen-intro">
+      <h2 class="display">{t.listenH2}</h2>
+      <p>{t.listenIntro}</p>
+      <p><a href="#stille" class="textlink">{t.toBook}</a></p>
+      <SignalLine class="listen-line" quietAt={0.4} height={40} />
+    </div>
+    <div>
+      <div class="track">
+        <span class="track-no">01</span>
+        <div>
+          <h3 class="track-title">{t.t1.title}</h3>
+          <p class="track-from">{t.t1.from}</p>
+          <div class="player" data-track-type="foreword" data-track-name="Vorwort" data-label-play={t.play} data-label-pause="Pause">
+            <button class="player-btn" aria-label={t.play} type="button">
+              <svg class="player-icon player-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="player-icon player-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <div class="player-track">
+              <div class="player-progress" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="player-progress-fill"></div>
+              </div>
+              <div class="player-time"><span class="player-time-current">0:00</span><span class="player-time-total">5:52</span></div>
+            </div>
+            <audio preload="metadata" src="/vorwort.m4a"></audio>
+          </div>
+          {lang === 'en' && (
+            <details class="foreword-translation">
+              <summary>Read the English translation</summary>
+              <div class="foreword-translation-text" set:html={forewordEn} />
+            </details>
+          )}
+        </div>
+      </div>
+
+      <div class="track">
+        <span class="track-no">02</span>
+        <div>
+          <h3 class="track-title">{t.t2.title}</h3>
+          <p class="track-from">{t.t2.from}</p>
+          <div class="player" data-track-type="soundtrack" data-track-name="Still Functioning" data-track-chapter="1" data-label-play={t.play} data-label-pause="Pause">
+            <button class="player-btn" aria-label={t.play} type="button">
+              <svg class="player-icon player-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="player-icon player-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <div class="player-track">
+              <div class="player-progress" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="player-progress-fill"></div>
+              </div>
+              <div class="player-time"><span class="player-time-current">0:00</span><span class="player-time-total">--:--</span></div>
+            </div>
+            <audio preload="metadata" src="/Flogge-Still%20Functioning.mp3"></audio>
+          </div>
+          <p class="track-note">{t.t2.note}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <figure class="wrap">
+    <blockquote><p>{t.quote}</p></blockquote>
+    <figcaption>{t.quoteFrom}</figcaption>
+  </figure>
+</section>
+
+<section id="ueber" class="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2 class="display">{t.aboutH2}</h2>
+      <dl class="about-facts">
+        {t.aboutFacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+    <div class="about-text">
+      <p class="lead">{t.aboutLead}</p>
+      {t.about.map(p => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact night">
+  <div class="wrap">
+    <h2 class="display">{t.contactH2}</h2>
+    <p>{t.contactText}</p>
+    <a href={`mailto:${mail}`} class="contact-mail">{mail}</a>
+    <div class="actions">
+      <a href={links.instagram} class="btn btn--line" {...ext}>Instagram ↗</a>
+      <a href={links.linkedin} class="btn btn--line" {...ext}>LinkedIn ↗</a>
+    </div>
+    <SignalLine class="contact-line" reverse quietAt={0.7} height={48} />
+  </div>
+</section>
+
+<script>
+  import '../scripts/players.js';
+</script>

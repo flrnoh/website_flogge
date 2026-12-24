@@ -374,6 +374,54 @@
 }
 .foreword-translation-text p + p { margin-top: 0.9em; }
 
+/* ── Projects ("Was ich baue") ───────────────── */
+.build {
+  background: var(--paper-deep);
+  padding: 6.5rem 0 7rem;
+}
+.build-head .kicker { color: var(--muted); margin-bottom: 1rem; }
+.project h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.project .kicker { color: var(--muted); }
+.project.project--lead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), 14px 22px 40px -18px rgba(30, 20, 10, 0.5);
+}
+.project-body .actions { margin-top: 0.2rem; }
+.project-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem;
+  margin-top: 5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--rule-strong);
+}
+.project { position: relative; display: flex; flex-direction: column; }
+.project-pair .project h3 { margin-top: 0.1rem; }
+.project-text { margin: 1.1rem 0 1.8rem; max-width: 30em; }
+.project-pair .actions { margin-top: auto; }
+.project--soon .project-text { color: var(--muted); margin-bottom: 0; }
+.project-sticker {
+  top: -0.6rem;
+  right: 0;
+  font-size: 0.95rem;
+}
+
 /* ── Quote ─────────────────────────────────────── */
 .quote {
   background: var(--paper-deep);
@@ -544,7 +592,9 @@
   .book-pair, .listen-grid, .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
   .stop { padding-left: 3.75rem; }
   .book-cover { width: 62%; max-width: 17rem; }
-  .books, .listen, .about { padding: 4.5rem 0 5rem; }
+  .books, .listen, .about, .build { padding: 4.5rem 0 5rem; }
+  .project.project--lead, .project-pair { grid-template-columns: 1fr; gap: 2.5rem; }
+  .project-pair { margin-top: 3.5rem; padding-top: 3rem; gap: 3.5rem; }
   .books-head { margin-bottom: 2.5rem; }
   .quote { padding: 4rem 0; }
   .contact { padding: 4.5rem 0 3.5rem; }

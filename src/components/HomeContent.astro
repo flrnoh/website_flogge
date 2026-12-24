@@ -3,6 +3,8 @@
 // two pages cannot drift apart structurally. German and English ship together.
 import { Picture } from 'astro:assets';
 import portraitImg from '../assets/florian-portrait.jpg';
+import riffwerkShotDe from '../assets/riffwerk/akkordfluss-de.png';
+import riffwerkShotEn from '../assets/riffwerk/akkordfluss-en.png';
 import SignalLine from './SignalLine.astro';
 import Horizon from './Horizon.astro';
 import forewordEn from '../content/foreword-en.html?raw';
@@ -19,6 +21,8 @@ const links = {
   bodKi: 'https://buchshop.bod.de/warum-ki-kein-hype-ist-florian-obermeier-9783695173242',
   instagram: 'https://www.instagram.com/flrn.oh',
   linkedin: 'https://www.linkedin.com/in/florian-obermeier/',
+  riffwerk: 'https://riffwerk.com/',
+  riffwerkEn: 'https://riffwerk.com/en',
 };
 
 const de = {
@@ -74,12 +78,42 @@ const de = {
     { mark: 'dot', when: 'Nebenher', title: 'Bühne', text: 'DJ, Veranstaltungen, Konzerte. Beinahe jedes Wochenende unterwegs. Immer laut, immer Trubel, und das nächste Ja meistens gesagt, bevor ich es überlegt hatte.' },
     { mark: 'pause', when: 'Dann', title: 'Pause', text: 'Von einem Tag auf den anderen krankgeschrieben. Drei Monate, mit der Anweisung, erst einmal nichts zu tun. Genau das konnte ich nicht mehr.' },
     { mark: 'semi', when: 'Danach', title: 'Weiter', text: 'Aufgeschrieben, was passiert ist. Und Songs dazu getextet, weil manches sich nur hören lässt.' },
-    { mark: 'sun', when: 'Heute', title: 'Zwei Bücher', text: '2025 das Sachbuch über KI, 2026 das Memoir mit Soundtrack. Und ein Leben, das bewusster ist als vorher.' },
+    { mark: 'sun', when: 'Heute', title: 'Zwei Bücher', text: '2025 das Sachbuch über KI, 2026 das Memoir mit Soundtrack. Dazu Software für Musiker, Bands und Vereine. Und ein Leben, das bewusster ist als vorher.' },
   ],
   about: [
     'Heute lebe ich bewusster. Ich höre öfter zu, bevor ich antworte. Auch mir selbst, was eigentlich das schwierigere von beidem ist.',
     'Was mich beschäftigt, lässt sich schlecht in eine Disziplin stecken. KI lässt mich seit Jahren nicht mehr los. Aber genauso die Frage, warum so viele Leute funktionieren, bis ihr Körper für sie entscheidet. Ich war einer davon.',
   ],
+  build: {
+    kicker: 'Neben den Büchern',
+    h2: 'Was ich baue.',
+    intro: 'Über KI schreiben ist das eine. Ich baue auch damit. Software für Leute, die lieber Musik machen als Orga, und ein Ort, an dem Menschen und KI-Agenten zusammen arbeiten.',
+    riffwerk: {
+      kind: 'Übe-App für Musiker',
+      title: 'Riffwerk',
+      sub: 'Jeder Song. Sofort spielbar.',
+      text: [
+        'Zieh einen Song rein, und Riffwerk zeigt dir Akkorde, Griffe und Melodie. Jedes Instrument wird getrennt, sodass du den Bass leiser drehst und selbst spielst.',
+        'Die Akkorde laufen auf eine Jetzt-Linie zu, das Griffbrett liegt so da wie deine Gitarre. Schwierige Stellen merkst du dir als Loop und übst sie langsamer.',
+      ],
+      facts: ['Kostenlose Beta', 'Mac, iPad und Windows', 'Gitarre und Bass'],
+      cta: 'Zu riffwerk.com',
+      alt: 'Riffwerk mit „Kaltes Wasser“ von GANG: oben die Akkorde im Fluss, darunter Gesangsnoten, unten Griffbrett und Mixer mit sechs Spuren.',
+    },
+    band: {
+      kind: 'Für Bands und Vereine',
+      title: 'Bandbereich',
+      text: 'Termine, Auftritte, Geld und Kontakte an einer Stelle, und alle sehen dasselbe. Auf Wunsch mit Website und Shop. Läuft schon bei GANG und Swallow’s Rose.',
+      cta: 'Zum Angebot',
+    },
+    venivo: {
+      kind: 'Vorschau',
+      title: 'Venivo',
+      sub: 'Ideas in. Companies out.',
+      text: 'Ein 3D-Büro, das sich ein Team mit seinen KI-Agenten teilt. Die Agenten sitzen an Schreibtischen, auf ihrem Laptop läuft live, woran sie arbeiten, und jedes Projekt bekommt ein eigenes Stockwerk.',
+      sticker: 'To be continued …',
+    },
+  },
   contactH2: 'Schreib mir.',
   contactText: 'Lesungen, Interviews, Kooperationen. Oder einfach ein paar Zeilen.',
 };
@@ -137,18 +171,52 @@ const en: typeof de = {
     { mark: 'dot', when: 'On the side', title: 'Stage', text: 'DJ, events, concerts. On the road almost every weekend. Always loud, always busy, and usually saying the next yes before I\'d thought about it.' },
     { mark: 'pause', when: 'Then', title: 'Pause', text: 'Signed off sick from one day to the next. Three months, with the instruction to do nothing for now. That was exactly what I couldn\'t do anymore.' },
     { mark: 'semi', when: 'After', title: 'On', text: 'I wrote down what happened. And wrote songs for it, because some things can only be heard.' },
-    { mark: 'sun', when: 'Today', title: 'Two books', text: 'The non-fiction book on AI in 2025, the memoir with soundtrack in 2026. And a life lived more deliberately than before.' },
+    { mark: 'sun', when: 'Today', title: 'Two books', text: 'The non-fiction book on AI in 2025, the memoir with soundtrack in 2026. Software for musicians, bands and clubs alongside. And a life lived more deliberately than before.' },
   ],
   about: [
     'These days I live more deliberately. I listen more often before I answer. To myself too, which is actually the harder of the two.',
     'What I keep thinking about doesn\'t fit neatly into one discipline. AI hasn\'t let me go in years. But just as much, the question of why so many people keep functioning until their body decides for them. I was one of them.',
   ],
+  build: {
+    kicker: 'Besides the books',
+    h2: 'What I build.',
+    intro: 'Writing about AI is one thing. I build with it too. Software for people who would rather play music than do admin, and a place where people and AI agents work together.',
+    riffwerk: {
+      kind: 'Practice app for musicians',
+      title: 'Riffwerk',
+      sub: 'Any song. Ready to play.',
+      text: [
+        'Drop in a song and Riffwerk shows you the chords, chord shapes and melody. Every instrument gets its own stem, so you can turn the bass down and play it yourself.',
+        'The chords flow towards a now line, and the fretboard lies the way your guitar does. Save the tricky parts as loops and practise them slower.',
+      ],
+      facts: ['Free beta', 'Mac, iPad and Windows', 'Guitar and bass'],
+      cta: 'Visit riffwerk.com',
+      alt: 'Riffwerk playing “Kaltes Wasser” by GANG: chords flowing across the top, vocal notes below, fretboard and a six-stem mixer at the bottom.',
+    },
+    band: {
+      kind: 'For bands and clubs',
+      title: 'Band area',
+      text: 'Dates, gigs, money and contacts in one place, and everyone sees the same thing. With a website and shop if you like. Already running for GANG and Swallow’s Rose.',
+      cta: 'See the offer',
+    },
+    venivo: {
+      kind: 'Preview',
+      title: 'Venivo',
+      sub: 'Ideas in. Companies out.',
+      text: 'A 3D office a team shares with its AI agents. The agents sit at desks, their laptops show live what they are working on, and every project gets a floor of its own.',
+      sticker: 'To be continued …',
+    },
+  },
   contactH2: 'Write to me.',
   contactText: 'Readings, interviews, collaborations. Or just a few lines.',
 };
 
 const t = lang === 'en' ? en : de;
 const ext = { target: '_blank', rel: 'noopener' };
+const b = t.build;
+const riffwerkShot = lang === 'en' ? riffwerkShotEn : riffwerkShotDe;
+const riffwerkUrl = lang === 'en' ? links.riffwerkEn : links.riffwerk;
+const offerUrl = lang === 'en' ? '/offer' : '/angebot';
 ---
 
 <section class="hero night">
@@ -318,6 +386,60 @@ const ext = { target: '_blank', rel: 'noopener' };
           </li>
         ))}
       </ol>
+    </div>
+  </div>
+</section>
+
+<section id="projekte" class="build">
+  <div class="wrap">
+    <div class="books-head build-head">
+      <div>
+        <p class="kicker">{b.kicker}</p>
+        <h2 class="display">{b.h2}</h2>
+      </div>
+      <p>{b.intro}</p>
+    </div>
+
+    <article class="project project--lead">
+      <div class="project-shot">
+        <Picture
+          src={riffwerkShot}
+          formats={['avif', 'webp']}
+          widths={[700, 1100, 1487]}
+          sizes="(max-width: 860px) 100vw, 56vw"
+          alt={b.riffwerk.alt}
+          loading="lazy"
+        />
+      </div>
+      <div class="project-body">
+        <p class="kicker">{b.riffwerk.kind}</p>
+        <h3>{b.riffwerk.title}</h3>
+        <p class="book-sub">{b.riffwerk.sub}</p>
+        <div class="book-text">{b.riffwerk.text.map(p => <p>{p}</p>)}</div>
+        <p class="facts">{b.riffwerk.facts.map(f => <span>{f}</span>)}</p>
+        <div class="actions">
+          <a href={riffwerkUrl} class="btn btn--ink" {...ext}>{b.riffwerk.cta} ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="project-pair">
+      <article class="project">
+        <p class="kicker">{b.band.kind}</p>
+        <h3>{b.band.title}</h3>
+        <p class="project-text">{b.band.text}</p>
+        <div class="actions">
+          <a href={offerUrl} class="btn">{b.band.cta} →</a>
+        </div>
+      </article>
+
+      <article class="project project--soon">
+        <span class="sticker project-sticker">{b.venivo.sticker}</span>
+        <p class="kicker">{b.venivo.kind}</p>
+        <h3>{b.venivo.title}</h3>
+        <p class="book-sub">{b.venivo.sub}</p>
+        <p class="project-text">{b.venivo.text}</p>
+      </article>
     </div>
   </div>
 </section>

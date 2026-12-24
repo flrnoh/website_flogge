@@ -23,6 +23,8 @@ const links = {
   linkedin: 'https://www.linkedin.com/in/florian-obermeier/',
   riffwerk: 'https://riffwerk.com/',
   riffwerkEn: 'https://riffwerk.com/en',
+  riffwerkBeta: 'https://riffwerk.com/#beta',
+  riffwerkBetaEn: 'https://riffwerk.com/en#beta',
 };
 
 const de = {
@@ -30,7 +32,10 @@ const de = {
   h1a: 'Erst Signal.',
   h1b: 'Dann Stille.',
   lede: 'Ich schreibe über künstliche Intelligenz. Und darüber, was passiert, wenn man nicht mehr funktioniert. Zwei Bücher bisher, eins davon mit 16 eigenen Songs.',
-  ctaBooks: 'Zu den Büchern',
+  ctaBooks: 'Bücher kaufen',
+  promoTag: 'Neu',
+  promo: 'Riffwerk, die Übe-App für Musiker.',
+  promoCta: 'Kostenlos testen',
   ctaListen: 'Vorwort anhören',
   stats: [
     ['586', 'Seiten über KI'],
@@ -64,7 +69,7 @@ const de = {
   publisher: 'Direkt beim Verlag',
   listenH2: 'Hör rein.',
   listenIntro: 'Das Vorwort, von mir selbst gelesen. Und „Still Functioning“, der Song zum ersten Kapitel.',
-  toBook: 'Zum Buch',
+  toBook: 'Buch mit Album kaufen',
   play: 'Abspielen',
   t1: { title: 'Vorwort', from: 'Gelesen vom Autor' },
   t2: { title: 'Still Functioning', from: 'Kapitel 1, Alles läuft', note: 'Einer von 16 Songs. Das ganze Album gibt es zusammen mit dem Buch.' },
@@ -96,8 +101,11 @@ const de = {
         'Zieh einen Song rein, und Riffwerk zeigt dir Akkorde, Griffe und Melodie. Jedes Instrument wird getrennt, sodass du den Bass leiser drehst und selbst spielst.',
         'Die Akkorde laufen auf eine Jetzt-Linie zu, das Griffbrett liegt so da wie deine Gitarre. Schwierige Stellen merkst du dir als Loop und übst sie langsamer.',
       ],
-      facts: ['Kostenlose Beta', 'Mac, iPad und Windows', 'Gitarre und Bass'],
-      cta: 'Zu riffwerk.com',
+      facts: ['Mac, iPad und Windows', 'Gitarre und Bass'],
+      cta: 'Kostenlos testen',
+      ctaNote: 'Kurz anmelden, ich schalte dich frei und schicke dir den Download.',
+      more: 'Mehr auf riffwerk.com',
+      sticker: 'Kostenlose Beta',
       alt: 'Riffwerk mit „Kaltes Wasser“ von GANG: oben die Akkorde im Fluss, darunter Gesangsnoten, unten Griffbrett und Mixer mit sechs Spuren.',
     },
     band: {
@@ -123,7 +131,10 @@ const en: typeof de = {
   h1a: 'First signal.',
   h1b: 'Then silence.',
   lede: 'I write about artificial intelligence. And about what happens when you stop functioning. Two books so far, both in German, one of them with 16 songs of its own.',
-  ctaBooks: 'See the books',
+  ctaBooks: 'Buy the books',
+  promoTag: 'New',
+  promo: 'Riffwerk, the practice app for musicians.',
+  promoCta: 'Try it free',
   ctaListen: 'Listen to the foreword',
   stats: [
     ['586', 'pages about AI'],
@@ -157,7 +168,7 @@ const en: typeof de = {
   publisher: 'From the publisher',
   listenH2: 'Listen in.',
   listenIntro: 'The foreword, read by me in German. And “Still Functioning”, the song for the first chapter.',
-  toBook: 'About the book',
+  toBook: 'Buy the book with the album',
   play: 'Play',
   t1: { title: 'Foreword', from: 'Read by the author, in German' },
   t2: { title: 'Still Functioning', from: 'Chapter 1, Everything’s Running', note: 'One of 16 songs. The full album comes with the book.' },
@@ -189,8 +200,11 @@ const en: typeof de = {
         'Drop in a song and Riffwerk shows you the chords, chord shapes and melody. Every instrument gets its own stem, so you can turn the bass down and play it yourself.',
         'The chords flow towards a now line, and the fretboard lies the way your guitar does. Save the tricky parts as loops and practise them slower.',
       ],
-      facts: ['Free beta', 'Mac, iPad and Windows', 'Guitar and bass'],
-      cta: 'Visit riffwerk.com',
+      facts: ['Mac, iPad and Windows', 'Guitar and bass'],
+      cta: 'Try it free',
+      ctaNote: 'Sign up in a minute. I’ll let you in and send you the download.',
+      more: 'More on riffwerk.com',
+      sticker: 'Free beta',
       alt: 'Riffwerk playing “Kaltes Wasser” by GANG: chords flowing across the top, vocal notes below, fretboard and a six-stem mixer at the bottom.',
     },
     band: {
@@ -216,6 +230,7 @@ const ext = { target: '_blank', rel: 'noopener' };
 const b = t.build;
 const riffwerkShot = lang === 'en' ? riffwerkShotEn : riffwerkShotDe;
 const riffwerkUrl = lang === 'en' ? links.riffwerkEn : links.riffwerk;
+const riffwerkBeta = lang === 'en' ? links.riffwerkBetaEn : links.riffwerkBeta;
 const offerUrl = lang === 'en' ? '/offer' : '/angebot';
 ---
 
@@ -236,9 +251,13 @@ const offerUrl = lang === 'en' ? '/offer' : '/angebot';
     <h1 class="display"><span>{t.h1a}</span><span class="quiet">{t.h1b}</span></h1>
     <p class="hero-lede">{t.lede}</p>
     <div class="actions">
-      <a href="#buecher" class="btn">{t.ctaBooks}</a>
+      <a href="#buecher" class="btn btn--mark">{t.ctaBooks}</a>
       <a href="#soundtrack" class="btn btn--line">▸ {t.ctaListen}</a>
     </div>
+    <a href={riffwerkBeta} class="hero-promo" {...ext}>
+      <span class="hero-promo-tag">{t.promoTag}</span>
+      <span>{t.promo} <strong>{t.promoCta} ↗</strong></span>
+    </a>
     <SignalLine class="hero-line" height={56} pause={0.44} quietAt={0.5} />
   </div>
   <div class="wrap hero-stats">
@@ -269,7 +288,7 @@ const offerUrl = lang === 'en' ? '/offer' : '/angebot';
         <div class="book-text">{t.stille.text.map(p => <p>{p}</p>)}</div>
         <p class="facts">{t.stille.facts.map(f => <span>{f}</span>)}</p>
         <div class="actions">
-          <a href={links.amazonStille} class="btn btn--ink" {...ext}>{t.buy} ↗</a>
+          <a href={links.amazonStille} class="btn btn--mark btn--big" {...ext}>{t.buy} ↗</a>
           <a href={links.bodStille} class="textlink" {...ext}>{t.publisher}</a>
         </div>
       </article>
@@ -284,7 +303,7 @@ const offerUrl = lang === 'en' ? '/offer' : '/angebot';
         <div class="book-text">{t.ki.text.map(p => <p>{p}</p>)}</div>
         <p class="facts">{t.ki.facts.map(f => <span>{f}</span>)}</p>
         <div class="actions">
-          <a href={links.amazonKi} class="btn btn--ink" {...ext}>{t.buy} ↗</a>
+          <a href={links.amazonKi} class="btn btn--mark btn--big" {...ext}>{t.buy} ↗</a>
           <a href={links.bodKi} class="textlink" {...ext}>{t.publisher}</a>
         </div>
       </article>
@@ -297,7 +316,7 @@ const offerUrl = lang === 'en' ? '/offer' : '/angebot';
     <div class="listen-intro">
       <h2 class="display">{t.listenH2}</h2>
       <p>{t.listenIntro}</p>
-      <p><a href="#stille" class="textlink">{t.toBook}</a></p>
+      <p class="listen-buy"><a href={links.amazonStille} class="btn btn--mark" {...ext}>{t.toBook} ↗</a></p>
       <SignalLine class="listen-line" quietAt={0.4} height={40} />
     </div>
     <div>
@@ -402,6 +421,7 @@ const offerUrl = lang === 'en' ? '/offer' : '/angebot';
 
     <article class="project project--lead">
       <div class="project-shot">
+        <span class="sticker shot-sticker">{b.riffwerk.sticker}</span>
         <Picture
           src={riffwerkShot}
           formats={['avif', 'webp']}
@@ -418,8 +438,10 @@ const offerUrl = lang === 'en' ? '/offer' : '/angebot';
         <div class="book-text">{b.riffwerk.text.map(p => <p>{p}</p>)}</div>
         <p class="facts">{b.riffwerk.facts.map(f => <span>{f}</span>)}</p>
         <div class="actions">
-          <a href={riffwerkUrl} class="btn btn--ink" {...ext}>{b.riffwerk.cta} ↗</a>
+          <a href={riffwerkBeta} class="btn btn--mark btn--big" {...ext}>{b.riffwerk.cta} ↗</a>
+          <a href={riffwerkUrl} class="textlink" {...ext}>{b.riffwerk.more}</a>
         </div>
+        <p class="cta-note">{b.riffwerk.ctaNote}</p>
       </div>
     </article>
 

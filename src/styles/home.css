@@ -22,6 +22,22 @@
 .btn:hover { background: var(--mark); border-color: var(--mark); color: var(--night); }
 .btn--ink { background: var(--night); border-color: var(--night); color: var(--paper); }
 .btn--ink:hover { background: var(--mark); border-color: var(--mark); color: var(--night); }
+.btn--mark {
+  background: var(--mark);
+  border-color: var(--mark);
+  color: var(--night);
+  font-weight: 650;
+  box-shadow: 0 10px 24px -12px rgba(255, 194, 61, 0.75);
+}
+.btn--mark:hover { background: var(--night); border-color: var(--night); color: var(--mark); }
+.night .btn--mark:hover { background: var(--on-night-strong); border-color: var(--on-night-strong); color: var(--night); }
+.btn--big { font-size: 1.12rem; padding: 1.15rem 1.7rem; }
+.cta-note {
+  margin-top: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
 .btn--line { background: transparent; color: var(--on-night); border-color: var(--night-dim); }
 .btn--line:hover { background: transparent; border-color: var(--on-night); color: var(--on-night); }
 
@@ -162,6 +178,37 @@
   color: var(--on-night-muted);
 }
 
+/* Riffwerk teaser under the hero buttons */
+.hero-promo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  align-self: flex-start;
+  margin-top: 1.6rem;
+  padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+  border: 1px solid var(--night-dim);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--on-night);
+  text-decoration: none;
+  max-width: 100%;
+  transition: border-color 0.15s;
+}
+.hero-promo strong { color: var(--mark); font-weight: 600; white-space: nowrap; }
+.hero-promo:hover { border-color: var(--mark); }
+.hero-promo-tag {
+  flex: none;
+  background: var(--mark);
+  color: var(--night);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+}
+
 /* ── Books ─────────────────────────────────────── */
 .books { padding: 6.5rem 0 7rem; }
 .books-head {
@@ -262,6 +309,7 @@
 }
 .listen-intro p { margin-top: 1.4rem; max-width: 22em; color: var(--on-night); }
 .listen-intro .textlink:hover { color: var(--mark); }
+.listen-intro .listen-buy { margin-top: 1.8rem; }
 .listen-line { color: var(--night-dim); margin-top: 2.5rem; max-width: 22rem; }
 
 .track {
@@ -403,6 +451,9 @@
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), 14px 22px 40px -18px rgba(30, 20, 10, 0.5);
 }
 .project-body .actions { margin-top: 0.2rem; }
+.project-shot { position: relative; }
+.shot-sticker { top: -0.9rem; right: -0.8rem; z-index: 1; }
+.project-body .textlink { color: var(--ink); }
 .project-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -39,6 +39,7 @@ const t = lang === 'en'
   ? {
       navBooks: 'Books',
       navAbout: 'About',
+      navBuild: 'Projects',
       navContact: 'Contact',
       footerImpressum: 'Imprint',
       footerDatenschutz: 'Privacy',
@@ -46,6 +47,7 @@ const t = lang === 'en'
   : {
       navBooks: 'Bücher',
       navAbout: 'Über',
+      navBuild: 'Projekte',
       navContact: 'Kontakt',
       footerImpressum: 'Impressum',
       footerDatenschutz: 'Datenschutz',
@@ -279,6 +281,7 @@ const enUrl = lang === 'en' ? Astro.url.pathname : (alternateUrl ?? '/en/');
     <nav class="site-nav" aria-label={lang === 'en' ? 'Main' : 'Hauptnavigation'}>
       <a href={`${navPrefix}#buecher`}>{t.navBooks}</a>
       <a href={`${navPrefix}#ueber`}>{t.navAbout}</a>
+      <a href={`${navPrefix}#projekte`}>{t.navBuild}</a>
       <a href={`${navPrefix}#kontakt`}>{t.navContact}</a>
       <span class="lang">
         <a href={deUrl} lang="de" aria-current={lang === 'de' ? 'page' : undefined}>de</a>

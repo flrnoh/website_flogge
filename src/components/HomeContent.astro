@@ -5,6 +5,9 @@ import { Picture } from 'astro:assets';
 import portraitImg from '../assets/florian-portrait.jpg';
 import riffwerkShotDe from '../assets/riffwerk/akkordfluss-de.png';
 import riffwerkShotEn from '../assets/riffwerk/akkordfluss-en.png';
+import venivoCity from '../assets/venivo/stadt.jpg';
+import venivoOffice from '../assets/venivo/buero.jpg';
+import venivoTeam from '../assets/venivo/team.jpg';
 import SignalLine from './SignalLine.astro';
 import Horizon from './Horizon.astro';
 import forewordEn from '../content/foreword-en.html?raw';
@@ -118,8 +121,17 @@ const de = {
       kind: 'Vorschau',
       title: 'Venivo',
       sub: 'Ideas in. Companies out.',
-      text: 'Ein 3D-Büro, das sich ein Team mit seinen KI-Agenten teilt. Die Agenten sitzen an Schreibtischen, auf ihrem Laptop läuft live, woran sie arbeiten, und jedes Projekt bekommt ein eigenes Stockwerk.',
+      text: [
+        'Ein 3D-Büro, das sich ein Team mit seinen KI-Agenten teilt. Die Agenten sitzen an Schreibtischen, über jedem steht, woran es gerade arbeitet, und wer eine Frage hat, meldet sich.',
+        'Jedes Projekt bekommt ein eigenes Stockwerk. Und rund ums Büro wächst eine ganze Stadt.',
+      ],
+      facts: ['In Arbeit', 'Claude Code, Codex, Cursor und mehr'],
       sticker: 'To be continued …',
+      alt: {
+        city: 'Venivo bei Nacht von oben: das Bürogebäude mit offenem Dach, drinnen die Schreibtische, außen eine Achterbahn, ringsum die Stadt am Fluss.',
+        office: 'Das Großraumbüro in Venivo: KI-Agenten an Schreibtischen, über jedem eine Karte mit seiner Aufgabe.',
+        team: 'Nahaufnahme: KI-Agenten arbeiten an Laptops, darüber ihre Namen und Aufgaben.',
+      },
     },
   },
   contactH2: 'Schreib mir.',
@@ -217,8 +229,17 @@ const en: typeof de = {
       kind: 'Preview',
       title: 'Venivo',
       sub: 'Ideas in. Companies out.',
-      text: 'A 3D office a team shares with its AI agents. The agents sit at desks, their laptops show live what they are working on, and every project gets a floor of its own.',
+      text: [
+        'A 3D office a team shares with its AI agents. The agents sit at desks, a card above each says what it is working on, and whoever has a question speaks up.',
+        'Every project gets a floor of its own. And a whole city grows around the office.',
+      ],
+      facts: ['In the works', 'Claude Code, Codex, Cursor and more'],
       sticker: 'To be continued …',
+      alt: {
+        city: 'Venivo at night from above: the office building with its roof open, the desks inside, a roller coaster outside, the city by the river around it.',
+        office: 'The open-plan office in Venivo: AI agents at desks, a card above each with its task.',
+        team: 'Close-up: AI agents working at laptops, their names and tasks above them.',
+      },
     },
   },
   contactH2: 'Write to me.',
@@ -445,24 +466,32 @@ const offerUrl = lang === 'en' ? '/offer' : '/angebot';
       </div>
     </article>
 
-    <div class="project-pair">
-      <article class="project">
-        <p class="kicker">{b.band.kind}</p>
-        <h3>{b.band.title}</h3>
-        <p class="project-text">{b.band.text}</p>
-        <div class="actions">
-          <a href={offerUrl} class="btn">{b.band.cta} →</a>
-        </div>
-      </article>
-
-      <article class="project project--soon">
-        <span class="sticker project-sticker">{b.venivo.sticker}</span>
+    <article class="project project--lead project--flip">
+      <div class="project-body">
         <p class="kicker">{b.venivo.kind}</p>
         <h3>{b.venivo.title}</h3>
         <p class="book-sub">{b.venivo.sub}</p>
-        <p class="project-text">{b.venivo.text}</p>
-      </article>
-    </div>
+        <div class="book-text">{b.venivo.text.map(p => <p>{p}</p>)}</div>
+        <p class="facts">{b.venivo.facts.map(f => <span>{f}</span>)}</p>
+      </div>
+      <div class="venivo-gallery">
+        <span class="sticker shot-sticker">{b.venivo.sticker}</span>
+        <Picture src={venivoCity} formats={['avif', 'webp']} widths={[700, 1100, 1600]} sizes="(max-width: 860px) 100vw, 56vw" alt={b.venivo.alt.city} loading="lazy" class="vg-main" />
+        <Picture src={venivoOffice} formats={['avif', 'webp']} widths={[500, 800]} sizes="(max-width: 860px) 50vw, 28vw" alt={b.venivo.alt.office} loading="lazy" />
+        <Picture src={venivoTeam} formats={['avif', 'webp']} widths={[500, 800]} sizes="(max-width: 860px) 50vw, 28vw" alt={b.venivo.alt.team} loading="lazy" />
+      </div>
+    </article>
+
+    <article class="project project--strip">
+      <div>
+        <p class="kicker">{b.band.kind}</p>
+        <h3>{b.band.title}</h3>
+      </div>
+      <p class="project-text">{b.band.text}</p>
+      <div class="actions">
+        <a href={offerUrl} class="btn btn--ink">{b.band.cta} →</a>
+      </div>
+    </article>
   </div>
 </section>
 

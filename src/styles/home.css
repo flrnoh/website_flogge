@@ -454,24 +454,35 @@
 .project-shot { position: relative; }
 .shot-sticker { top: -0.9rem; right: -0.8rem; z-index: 1; }
 .project-body .textlink { color: var(--ink); }
-.project-pair {
+.project { position: relative; display: flex; flex-direction: column; }
+.project-text { margin: 1.1rem 0 1.8rem; max-width: 30em; }
+.project.project--flip { margin-top: 6rem; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.venivo-gallery {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4rem;
-  margin-top: 5rem;
-  padding-top: 3.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.venivo-gallery picture:first-of-type { grid-column: 1 / -1; }
+.venivo-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), 14px 22px 40px -18px rgba(30, 20, 10, 0.5);
+}
+.venivo-gallery .shot-sticker { z-index: 1; }
+.project--strip {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 6rem;
+  padding-top: 3rem;
   border-top: 1px solid var(--rule-strong);
 }
-.project { position: relative; display: flex; flex-direction: column; }
-.project-pair .project h3 { margin-top: 0.1rem; }
-.project-text { margin: 1.1rem 0 1.8rem; max-width: 30em; }
-.project-pair .actions { margin-top: auto; }
-.project--soon .project-text { color: var(--muted); margin-bottom: 0; }
-.project-sticker {
-  top: -0.6rem;
-  right: 0;
-  font-size: 0.95rem;
-}
+.project--strip .project-text { margin: 0; }
+.project--strip .kicker { margin-bottom: 0.7rem; }
 
 /* ── Quote ─────────────────────────────────────── */
 .quote {
@@ -647,8 +658,9 @@
   .stop { padding-left: 3.75rem; }
   .book-cover { width: 62%; max-width: 17rem; }
   .books, .listen, .about, .build { padding: 4.5rem 0 5rem; }
-  .project.project--lead, .project-pair { grid-template-columns: 1fr; gap: 2.5rem; }
-  .project-pair { margin-top: 3.5rem; padding-top: 3rem; gap: 3.5rem; }
+  .project.project--lead, .project--strip { grid-template-columns: 1fr; gap: 2rem; }
+  .project--flip .venivo-gallery { order: -1; }
+  .project.project--flip, .project--strip { margin-top: 4rem; }
   .books-head { margin-bottom: 2.5rem; }
   .quote { padding: 4rem 0; }
   .contact { padding: 4.5rem 0 3.5rem; }
